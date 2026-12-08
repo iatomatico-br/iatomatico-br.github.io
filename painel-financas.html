@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050E0C">
+<title>Minhas Finanças</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!--
+  MODELO VISUAL — PAINEL DE FINANÇAS (white label, IAtomático)
+  Para o assistente que montar este Espaço:
+  1. Use este arquivo como o visual. Mantenha cores, fontes, ordem das seções e componentes.
+  2. Os valores abaixo são EXEMPLOS. Substitua pelos dados reais da pessoa e calcule tudo a partir dos lançamentos.
+  3. Cada bloco tem um comentário "DADOS:" dizendo de onde vêm os números.
+  4. Regras de cálculo obrigatórias estão no bloco REGRAS no fim deste arquivo.
+  5. O nome no topo ("Minhas Finanças") pode ser trocado pela pessoa.
+  6. Este painel NÃO tem chat nem formulário de lançamento: tudo é lançado e perguntado pelo WhatsApp, e o painel atualiza sozinho.
+-->
+<style>
+:root{
+  --bg:#050E0C;--raised:#0D1A17;--glass:rgba(255,255,255,.06);--glass-b:rgba(255,255,255,.14);--line:rgba(255,255,255,.10);
+  --ink:#FFFFFF;--soft:#B7C6C0;--mute:#7F918A;
+  --g400:#3DFFA8;--g600:#12C981;--g800:#0A7A50;--g950:#04291C;--out:#FF7A84;
+  --grad:linear-gradient(90deg,#3DFFA8,#12C981);
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.45 Geist,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:300;
+  background:radial-gradient(70% 40% at 85% 0%,rgba(10,122,80,.35),transparent 70%),radial-gradient(60% 40% at 0% 30%,rgba(4,41,28,.9),transparent 70%),var(--bg);
+  min-height:100vh;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.app{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+.mono{font-family:"Geist Mono",ui-monospace,monospace}
+.label{font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.gtext{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:var(--glass);border:1.5px solid var(--glass-b);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:22px}
+/* topo */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:500;font-size:17px}
+.iconbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--glass-b);background:var(--glass)}
+.iconbtn svg{width:19px;height:19px}
+.mnav{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.mnav b{font-weight:400;text-transform:capitalize;min-width:9em;text-align:center}
+.mnav .iconbtn{width:32px;height:32px}
+/* saldo */
+.hero{padding:6px 2px 4px}
+.saldo{font-size:46px;font-weight:300;letter-spacing:-.02em;line-height:1.05;margin:6px 0 14px}
+.io{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:14px}
+.pill b{font-weight:500}
+.pill .up{color:var(--g400)} .pill .down{color:var(--out)}
+/* previsão */
+.prev{padding:20px;margin-top:16px;position:relative;overflow:hidden}
+.prev::before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(61,255,168,.22),transparent 70%)}
+.prev h2{margin:6px 0 0;font-size:15px;font-weight:400;color:var(--soft)}
+.prev .big{font-size:38px;font-weight:300;margin:4px 0 14px}
+.calc{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:7px;font-size:14px;color:var(--soft)}
+.calc div{display:flex;justify-content:space-between;gap:10px}
+.calc .neg{color:var(--out)} .calc .pos{color:var(--g400)}
+.status{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;padding:5px 12px;border-radius:999px;background:var(--g950);color:var(--g400)}
+.status.alerta{background:rgba(255,122,132,.12);color:var(--out)}
+/* atalhos */
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 4px}
+.act{display:flex;flex-direction:column;align-items:center;gap:7px;border:0;background:none;font-size:12.5px;color:var(--soft)}
+.act i{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-style:normal}
+.act svg{width:22px;height:22px;color:var(--ink)}
+.wa{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-top:16px}
+.waic{width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;background:var(--grad);color:#050E0C}
+.waic svg{width:22px;height:22px}
+.wa .t{font-size:15px;font-weight:500}.wa .s{font-size:12.5px;color:var(--mute);margin-top:2px}
+/* abas */
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:18px -2px 12px;padding:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:38px;padding:0 15px;border-radius:999px;border:1.5px solid var(--glass-b);background:var(--glass);font-size:14px;color:var(--soft)}
+.tabs button[aria-selected=true]{background:var(--grad);border-color:transparent;color:#050E0C;font-weight:500}
+.part{display:none}.part.on{display:grid;gap:12px}
+.box{padding:18px}
+.bt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.bt h3{margin:0;font-size:16px;font-weight:500}
+.link{border:0;background:none;color:var(--g400);font-size:13.5px;padding:4px 0}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.av{width:40px;height:40px;border-radius:14px;flex:none;display:grid;place-items:center;background:var(--glass);border:1.5px solid var(--glass-b)}
+.av svg{width:19px;height:19px;color:var(--soft)}
+.rt{flex:1}.rt .t{font-size:15px;font-weight:400}.rt .s{font-size:12.5px;color:var(--mute)}
+.val{font-weight:400}
+.in{color:var(--g400)} .late{color:var(--out)}
+.prog{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:7px}
+.prog i{display:block;height:100%;border-radius:6px;background:var(--grad)}
+.prog.warn i{background:linear-gradient(90deg,#FFB0B6,#FF7A84)}
+.tag{font-family:"Geist Mono",monospace;font-size:11px;letter-spacing:.06em;padding:3px 9px;border-radius:999px;border:1px solid var(--glass-b);color:var(--soft)}
+.paybtn{min-height:34px;padding:0 14px;border-radius:999px;border:1.5px solid var(--glass-b);background:var(--glass);font-size:13px}
+.paybtn.go{background:var(--grad);border-color:transparent;color:#050E0C;font-weight:500}
+.paid .t{text-decoration:line-through;color:var(--mute)}
+/* contas (bancos) */
+.banks{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -2px;padding:2px}
+.banks::-webkit-scrollbar{display:none}
+.bcard{flex:0 0 72%;max-width:250px;scroll-snap-align:start;padding:16px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.bcard::after{content:"";position:absolute;right:-40px;bottom:-40px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(61,255,168,.18),transparent 70%)}
+.bcard .bv{font-size:24px;font-weight:300}
+/* categorias */
+.cat{display:grid;grid-template-columns:7.5em 1fr auto;align-items:center;gap:10px;padding:8px 0;font-size:14px}
+.cat .lim{font-size:12px;color:var(--mute)}
+/* assistente */
+.ask{padding:16px;display:flex;flex-direction:column;gap:10px}
+.qs{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--glass-b);background:var(--glass);border-radius:999px;padding:7px 13px;font-size:13px;color:var(--soft)}
+/* barra inferior */
+.nav{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(5,14,12,.98) 60%,rgba(5,14,12,0))}
+.nav .in2{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.fab{flex:1;min-height:56px;border-radius:999px;border:0;background:var(--grad);color:#050E0C;font-weight:500;font-size:15px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 0 40px rgba(61,255,168,.3)}
+.fab svg{width:20px;height:20px}
+.sign{text-align:center;margin-top:28px;font-size:11px}
+button:focus-visible{outline:2px solid var(--g400);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- TOPO: nome do painel (editável) + esconder valores -->
+  <div class="top">
+    <div class="brand">Minhas Finanças</div>
+    <button class="iconbtn" id="eye" aria-label="Esconder valores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  </div>
+  <div class="mnav"><button class="iconbtn" aria-label="Mês anterior">‹</button><b class="mono">dezembro 2026</b><button class="iconbtn" aria-label="Próximo mês">›</button></div>
+
+  <!-- SALDO. DADOS: soma dos saldos de todas as contas; entradas e saídas = soma dos lançamentos do mês -->
+  <section class="hero">
+    <div class="label">Saldo total</div>
+    <div class="saldo num" data-money>R$ 4.230,00</div>
+    <div class="io">
+      <span class="pill glass"><span class="up">↑</span> Entradas <b class="num" data-money>R$ 3.800,00</b></span>
+      <span class="pill glass"><span class="down">↓</span> Saídas <b class="num" data-money>R$ 2.140,00</b></span>
+    </div>
+  </section>
+
+  <!-- PREVISÃO DE FIM DE MÊS. DADOS e fórmula: ver REGRAS (1). Mostrar sempre o cálculo aberto. -->
+  <section class="prev glass">
+    <div class="label">Previsão de fim de mês</div>
+    <h2>Se você seguir no ritmo atual, termina o mês com</h2>
+    <div class="big num gtext" data-money>R$ 1.252,00</div>
+    <div class="calc">
+      <div><span>Saldo agora</span><b class="num" data-money>R$ 4.230,00</b></div>
+      <div><span>Ainda vai entrar</span><b class="num pos" data-money>+ R$ 450,00</b></div>
+      <div><span>Contas que ainda vencem</span><b class="num neg" data-money>− R$ 1.700,00</b></div>
+      <div><span>Dia a dia previsto <small style="color:var(--mute)">R$ 72 × 24 dias</small></span><b class="num neg" data-money>− R$ 1.728,00</b></div>
+    </div>
+    <span class="status">● Mês sob controle</span>
+  </section>
+
+  <!-- WHATSAPP: os lançamentos e as perguntas são feitos pelo WhatsApp. O painel só mostra. -->
+  <section class="wa glass">
+    <div class="waic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg></div>
+    <div class="rt"><div class="t">Lance e pergunte pelo WhatsApp</div><div class="s">"gastei 40 de gasolina" · "recebi 210 hoje" · "consigo comprar um celular de 2 mil?"</div></div>
+  </section>
+
+  <!-- ABAS -->
+  <div class="tabs" role="tablist">
+    <button data-p="res" aria-selected="true">Resumo</button>
+    <button data-p="pag" aria-selected="false">A pagar</button>
+    <button data-p="rec" aria-selected="false">A receber</button>
+    <button data-p="car" aria-selected="false">Cartão</button>
+    <button data-p="ban" aria-selected="false">Contas</button>
+    <button data-p="ext" aria-selected="false">Extrato</button>
+  </div>
+
+  <!-- RESUMO -->
+  <div class="part on" id="p-res">
+    <section class="box glass">
+      <div class="bt"><h3>Próximos vencimentos</h3><button class="link" data-p="pag">Ver tudo</button></div>
+      <div class="row"><div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><div class="rt"><div class="t">Luz</div><div class="s">vence amanhã · dia 9</div></div><div class="val num late" data-money>R$ 180,00</div></div>
+      <div class="row"><div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M2 10h20"/></svg></div><div class="rt"><div class="t">Notebook <span class="tag">3/10</span></div><div class="s">dia 12 · cartão</div><div class="prog"><i style="width:30%"></i></div></div><div class="val num" data-money>R$ 320,00</div></div>
+      <div class="row"><div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11 12 4l9 7v9H3z"/></svg></div><div class="rt"><div class="t">Aluguel</div><div class="s">dia 15 · todo mês</div></div><div class="val num" data-money>R$ 1.200,00</div></div>
+    </section>
+
+    <!-- ONDE FOI O DINHEIRO + TETO POR CATEGORIA. DADOS: saídas do mês por categoria; teto definido pela pessoa. Ver REGRAS (3). -->
+    <section class="box glass">
+      <div class="bt"><h3>Para onde foi</h3><span class="label">teto do mês</span></div>
+      <div class="cat"><span>Mercado</span><div class="prog"><i style="width:68%"></i></div><span class="num lim" data-money>R$ 540 / 800</span></div>
+      <div class="cat"><span>Delivery</span><div class="prog warn"><i style="width:91%"></i></div><span class="num lim late" data-money>R$ 182 / 200</span></div>
+      <div class="cat"><span>Transporte</span><div class="prog"><i style="width:45%"></i></div><span class="num lim" data-money>R$ 270 / 600</span></div>
+      <div class="cat"><span>Veículo</span><div class="prog"><i style="width:55%"></i></div><span class="num lim" data-money>R$ 900</span></div>
+    </section>
+
+    <!-- METAS. DADOS: valor alvo, já guardado e prazo. Mostrar quanto guardar por mês para chegar no prazo. -->
+    <section class="box glass">
+      <div class="bt"><h3>Metas</h3><button class="link">+ Nova</button></div>
+      <div class="row" style="display:block"><div style="display:flex;justify-content:space-between"><span class="t">Reserva de emergência</span><b class="num" data-money>R$ 1.800 / 5.000</b></div><div class="prog"><i style="width:36%"></i></div><div class="s" style="font-size:12.5px;color:var(--mute);margin-top:6px">Guardar R$ 534 por mês para chegar em junho</div></div>
+    </section>
+
+    <!-- ASSINATURAS. DADOS: contas recorrentes marcadas como assinatura. -->
+    <section class="box glass">
+      <div class="bt"><h3>Assinaturas</h3><b class="num" data-money>R$ 89,70/mês</b></div>
+      <div class="row"><div class="rt"><div class="t">Streaming de vídeo</div><div class="s">dia 20</div></div><div class="val num" data-money>R$ 44,90</div></div>
+      <div class="row"><div class="rt"><div class="t">Música</div><div class="s">dia 5</div></div><div class="val num" data-money>R$ 21,90</div></div>
+      <div class="row"><div class="rt"><div class="t">Armazenamento na nuvem</div><div class="s">dia 28</div></div><div class="val num" data-money>R$ 22,90</div></div>
+    </section>
+
+    <!-- QUEM ME DEVE / EU DEVO -->
+    <section class="box glass">
+      <div class="bt"><h3>Empréstimos</h3></div>
+      <div class="row"><div class="rt"><div class="t">João me deve</div><div class="s">desde 02/12</div></div><div class="val num in" data-money>R$ 200,00</div></div>
+      <div class="row"><div class="rt"><div class="t">Devo para a Ana</div><div class="s">combinado para dia 20</div></div><div class="val num late" data-money>R$ 80,00</div></div>
+    </section>
+  </div>
+
+  <!-- A PAGAR. DADOS: contas do mês (fixas, únicas e parcelas), com status pago/em aberto -->
+  <div class="part" id="p-pag">
+    <section class="box glass">
+      <div class="bt"><h3>Contas de dezembro</h3><b class="num" data-money>R$ 1.700,00 em aberto</b></div>
+      <div class="row"><div class="rt"><div class="t">Luz</div><div class="s">dia 9 · todo mês</div></div><span class="val num" data-money>R$ 180,00</span><button class="paybtn go">Pagar</button></div>
+      <div class="row"><div class="rt"><div class="t">Notebook <span class="tag">3/10</span></div><div class="s">dia 12 · cartão</div></div><span class="val num" data-money>R$ 320,00</span><button class="paybtn go">Pagar</button></div>
+      <div class="row"><div class="rt"><div class="t">Aluguel</div><div class="s">dia 15 · todo mês</div></div><span class="val num" data-money>R$ 1.200,00</span><button class="paybtn go">Pagar</button></div>
+      <div class="row paid"><div class="rt"><div class="t">Internet</div><div class="s">pago dia 5</div></div><span class="val num" data-money>R$ 99,90</span><button class="paybtn">Pago</button></div>
+    </section>
+  </div>
+
+  <!-- A RECEBER -->
+  <div class="part" id="p-rec">
+    <section class="box glass">
+      <div class="bt"><h3>A receber</h3><b class="num in" data-money>R$ 450,00</b></div>
+      <div class="row"><div class="rt"><div class="t">Freela</div><div class="s">dia 20 · cai no Banco</div></div><div class="val num in" data-money>R$ 250,00</div></div>
+      <div class="row"><div class="rt"><div class="t">João (empréstimo)</div><div class="s">sem data</div></div><div class="val num in" data-money>R$ 200,00</div></div>
+    </section>
+  </div>
+
+  <!-- CARTÃO DE CRÉDITO. DADOS: compras no cartão; fatura = compras do ciclo + parcelas do mês. Ver REGRAS (4). -->
+  <div class="part" id="p-car">
+    <section class="box glass">
+      <div class="label">Fatura de dezembro · fecha dia 3 · vence dia 10</div>
+      <div class="saldo num" style="font-size:36px;margin:8px 0 10px" data-money>R$ 1.140,00</div>
+      <div class="prog"><i style="width:38%"></i></div>
+      <div class="s" style="font-size:12.5px;color:var(--mute);margin-top:6px">38% do limite de R$ 3.000 usado</div>
+    </section>
+    <section class="box glass">
+      <div class="bt"><h3>Já comprometido nos próximos meses</h3></div>
+      <div class="cat"><span>Janeiro</span><div class="prog"><i style="width:40%"></i></div><span class="num lim" data-money>R$ 620</span></div>
+      <div class="cat"><span>Fevereiro</span><div class="prog"><i style="width:30%"></i></div><span class="num lim" data-money>R$ 460</span></div>
+      <div class="cat"><span>Março</span><div class="prog"><i style="width:21%"></i></div><span class="num lim" data-money>R$ 320</span></div>
+    </section>
+  </div>
+
+  <!-- CONTAS (bancos e carteiras). DADOS: saldo informado pela pessoa + lançamentos daquela conta -->
+  <div class="part" id="p-ban">
+    <section class="box glass">
+      <div class="bt"><h3>Minhas contas</h3><b class="num" data-money>R$ 4.230,00</b></div>
+      <div class="banks">
+        <div class="bcard glass"><span class="label">Banco</span><span class="bv num" data-money>R$ 2.890,00</span></div>
+        <div class="bcard glass"><span class="label">Reserva</span><span class="bv num" data-money>R$ 1.300,00</span></div>
+        <div class="bcard glass"><span class="label">Carteira</span><span class="bv num" data-money>R$ 40,00</span></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- EXTRATO. DADOS: todos os lançamentos do mês, mais recentes primeiro; busca e filtro Entradas/Saídas/Pessoal/Trabalho -->
+  <div class="part" id="p-ext">
+    <section class="box glass">
+      <div class="label" style="margin-bottom:6px">hoje</div>
+      <div class="row"><div class="rt"><div class="t">Gasolina</div><div class="s">Transporte · Banco · trabalho</div></div><div class="val num" data-money>− R$ 40,00</div></div>
+      <div class="row"><div class="rt"><div class="t">Mercado</div><div class="s">Mercado · Banco · pessoal</div></div><div class="val num" data-money>− R$ 126,40</div></div>
+      <div class="label" style="margin:12px 0 6px">ontem</div>
+      <div class="row"><div class="rt"><div class="t">Corridas do dia</div><div class="s">Renda · Banco · trabalho</div></div><div class="val num in" data-money>+ R$ 210,00</div></div>
+    </section>
+  </div>
+
+  <div class="sign label">feito com IAtomático</div>
+</div>
+
+
+<script>
+// Abas e esconder valores (comportamento mínimo do modelo; os dados reais vêm dos lançamentos feitos pelo WhatsApp)
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{
+  const p=b.dataset.p;
+  document.querySelectorAll('.tabs button').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));
+  document.querySelectorAll('.part').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));
+}));
+let hid=false;document.getElementById('eye').addEventListener('click',()=>{hid=!hid;
+  document.querySelectorAll('[data-money]').forEach(e=>{if(hid){e.dataset.v=e.textContent;e.textContent='R$ ••••'}else if(e.dataset.v){e.textContent=e.dataset.v}});});
+</script>
+<!--
+REGRAS (resumo; as regras completas vêm no comando de configuração do kit)
+(1) Previsão de fim de mês = saldo atual de todas as contas + o que ainda vai entrar neste mês
+      − contas em aberto neste mês (fixas, parcelas, assinaturas e fatura do cartão)
+      − (média diária de gastos variáveis × dias restantes).
+    Gasto variável = saída que NÃO é conta fixa, parcela, assinatura, fatura ou gasto marcado como único.
+    Média diária = gastos variáveis do mês ÷ dia de hoje. Dias restantes = último dia do mês − dia de hoje.
+    Mostrar sempre o cálculo aberto. Status "Mês sob controle" acima de 10% da renda; senão "Atenção: mês apertado" (.status.alerta).
+(2) Lançamentos chegam pelo WhatsApp e entram na hora, sem pedir confirmação. Nunca inventar valores: seção sem dado mostra como preencher pelo WhatsApp.
+(3) Teto por categoria: barra vermelha (.prog.warn) só acima de 80% do teto. Categoria sem teto nunca fica vermelha e não mostra "/ teto".
+(4) Cartão: parcelada entra como 1/N, 2/N... Fatura do mês = compras à vista do ciclo + parcelas do mês; vira conta a pagar no vencimento.
+(5) Parcela de financiamento, IPVA e seguro vão para a categoria Veículo, não Transporte.
+(6) Valores em R$ 1.234,56, datas dd/mm.
+-->
+</body>
+</html>
