@@ -201,6 +201,12 @@ footer p+p{margin-top:10px}
 @media(max-width:860px){.phone{transform:rotateY(-8deg) rotateX(3deg);animation:none}.stage{padding-bottom:70px}.p1{margin-left:64px}.theo{width:98px;left:calc(50% - 184px);bottom:-6px}.tbub{left:calc(50% - 184px);bottom:150px;font-size:12px}}
 @media(max-width:400px){.phone{width:262px}}
 :focus-visible{outline:2px solid var(--g4);outline-offset:3px}
+.demo{display:grid;grid-template-columns:1fr 400px;gap:56px;align-items:center}
+.dsub{font-size:18px;line-height:1.55;color:var(--soft);margin-top:18px;max-width:440px}
+.dnote{font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;opacity:.5;margin-top:18px}
+.dvid{padding:10px;border-radius:28px;overflow:hidden}
+.dvid video{display:block;width:100%;height:auto;border-radius:20px;background:#0b141a}
+@media(max-width:860px){.demo{grid-template-columns:1fr;gap:28px}.dvid{max-width:420px}}
 </style>
 <!-- Meta Pixel IAtomatico -->
 <script>
@@ -273,12 +279,25 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
   <div class="glow" aria-hidden="true" style="left:-240px;top:40px;width:640px;height:640px;background:radial-gradient(circle,rgba(10,122,80,.3),transparent 65%)"></div>
   <div class="wrap rel">
     <div class="lbl">Como funciona</div>
-    <h2>Copiou, colou, <span class="g">funcionou</span></h2>
+    <h2>Três passos e <span class="g">pronto</span></h2>
     <div class="steps reveal">
-      <div class="step glass"><span class="num">1</span><div><h3>Cole o comando no Muse</h3><p>O Muse é o assistente de IA gratuito da Meta. O guia mostra como baixar, do zero.</p></div></div>
+      <div class="step glass"><span class="num">1</span><div><h3>Baixe o Muse e siga o guia</h3><p>O Muse é o assistente de IA da Meta. O vídeo mostra cada toque, do download à configuração.</p></div></div>
       <div class="step glass"><span class="num">2</span><div><h3>Responda algumas perguntas</h3><p>Contas, salário, parcelas e cartão. Pode ser por áudio. Ele monta seu painel sozinho.</p></div></div>
       <div class="step glass"><span class="num">3</span><div><h3>Use pelo WhatsApp</h3><p>Mande "mercado 126 no cartão", um áudio ou a foto do Pix. O painel se atualiza na hora.</p></div></div>
     </div>
+  </div>
+</section>
+
+<!-- DEMO REAL -->
+<section>
+  <div class="wrap rel demo">
+    <div>
+      <div class="lbl">Na prática</div>
+      <h2>Veja funcionando <span class="g">de verdade</span></h2>
+      <p class="dsub">Uma mensagem no WhatsApp, uma pergunta rápida e o gasto já está anotado, com o saldo atualizado.</p>
+      <p class="dnote">Trecho real do vídeo do kit, acelerado nas esperas. Nome e valores de teste.</p>
+    </div>
+    <div class="dvid glass"><video src="assets/demo-whatsapp.mp4" poster="assets/demo-poster.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
   </div>
 </section>
 
@@ -350,7 +369,7 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
         <div class="pnote">depois <b>R$ 14,90 por mês</b> · cancele quando quiser</div>
         <div class="months" aria-hidden="true">
           <div class="mo on"><i>DEZ</i><b>Kit Finanças</b></div>
-          <div class="mo"><i>JAN</i><b>Kit novo</b></div>
+          <div class="mo"><i>JAN</i><b>Kit Rotina</b></div>
           <div class="mo"><i>FEV</i><b>Kit novo</b></div>
         </div>
         <div class="incl">
