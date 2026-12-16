@@ -49,7 +49,11 @@ section{position:relative;padding:72px 0;overflow-x:clip}
 .cta:hover{transform:translateY(-1px)}
 .cta svg{width:20px;height:20px}
 .micro{margin-top:14px;font-size:14px;color:var(--mute)}
-.hcta{margin-top:30px}
+.pj{display:flex;gap:14px;align-items:flex-start;margin-top:20px;padding:16px 18px;max-width:500px;border-color:rgba(61,255,168,.35);font-size:15.5px;line-height:1.5;color:var(--soft)}
+.pj b{color:#fff;font-weight:500}
+.pji{flex:none;width:38px;height:38px;border-radius:12px;background:rgba(61,255,168,.12);display:grid;place-items:center}.pji svg{width:20px;height:20px}
+.pjc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pjc span{font-size:12.5px;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.04)}
+.hcta{margin-top:24px}
 /* celular do hero */
 .phones{position:relative;display:flex;justify-content:center}
 .stage{position:relative;perspective:1400px;padding:10px 0 30px}
@@ -265,9 +269,10 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
   <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
   <div class="wrap rel hgrid">
     <div>
-      <div class="lbl">Assistente financeiro no WhatsApp</div>
+      <div class="lbl">Finanças · casa e trabalho</div>
       <h1>Seus gastos no WhatsApp, <span class="g">no automático</span></h1>
       <p class="sub">Mande o gasto por texto, áudio ou foto do comprovante. Seu assistente anota na hora, separa o que é da casa e do trabalho e avisa quanto vai sobrar no mês.</p>
+      <div class="pj glass"><span class="pji"><svg viewBox="0 0 24 24" fill="none" stroke="#3DFFA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><div><b>Trabalha por conta própria?</b> Veja seu lucro real, quanto falta pra sua meta e quem ainda te deve.<div class="pjc"><span>Motorista</span><span>Entregas</span><span>Doces</span><span>Beleza</span><span>MEI</span></div></div></div>
       <div class="hcta">
         <a class="cta" href="#oferta">Quero meu assistente · R$ 67 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <p class="micro">Pagamento único · ou em até 12x no cartão</p>
@@ -286,7 +291,8 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
           <div class="b ba m" data-say="anotado!">Anotei <b>R$ 40</b> de gasolina. Nubank agora: R$ 1.730.<span class="t">08:12</span></div>
           <div class="b bu pix m"><span class="rcpt"><span class="rh">Comprovante Pix</span><span class="rv">R$ 85,90</span><span class="rl"></span><span class="rl s"></span></span><span class="t">12:31 <svg viewBox="0 0 16 11" fill="none" stroke="#53BDEB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3 3 6-7M6 8l1 1 6-7"/></svg></span></div>
           <div class="b ba m" data-say="achei o valor no Pix">Anotei <b>R$ 85,90</b> no Mercado, pelo comprovante. Mercado no mês: R$ 412 de R$ 800.<span class="t">12:31</span></div>
-          <div class="b ba m" data-say="lembrete enviado">Amanhã vence a luz, R$ 180. Pagou? Me manda "paguei".<span class="t">18:00</span></div>
+          <div class="b bu m">atendi a Ana, 60 no Pix<span class="t">15:40 <svg viewBox="0 0 16 11" fill="none" stroke="#53BDEB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3 3 6-7M6 8l1 1 6-7"/></svg></span></div>
+          <div class="b ba m" data-say="lucro atualizado">Anotei <b>R$ 60</b> no Trabalho. Lucro do mês: R$ 1.180. Faltam R$ 1.820 pra sua meta.<span class="t">15:40</span></div>
           <div class="b bu m">como está o mês?<span class="t">21:05 <svg viewBox="0 0 16 11" fill="none" stroke="#53BDEB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3 3 6-7M6 8l1 1 6-7"/></svg></span></div>
           <div class="b ba m" data-say="previsão pronta">Se seguir assim, sobram <b>R$ 1.252</b> no dia 31. Esta semana ainda vence a internet, R$ 99,90.<span class="t">21:05</span></div>
           <div class="typing" id="typing"><i></i><i></i><i></i></div>
