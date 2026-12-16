@@ -138,6 +138,18 @@ section{position:relative;padding:72px 0;overflow-x:clip}
 .step h3{font-size:20px;font-weight:500;margin-bottom:4px}
 .step p{color:var(--soft);font-size:16px}
 /* recursos */
+.who{display:grid;gap:14px;margin-top:34px}
+.wc{padding:26px}
+.wc .tag{display:inline-block;font:500 13px Geist,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--g4);margin-bottom:10px}
+.wc h3{font-size:22px;font-weight:500;margin:0 0 12px}
+.wc ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.wc li{display:flex;gap:10px;color:var(--soft);font-size:16px;line-height:1.45}
+.wc li:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#3DFFA8;margin-top:8px}
+.wc.hi{border-color:rgba(61,255,168,.45)}
+.mode{display:inline-flex;gap:4px;padding:4px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);margin:6px 0 12px}
+.mode button{font:500 14px Geist,system-ui,sans-serif;color:var(--soft);background:none;border:0;border-radius:999px;padding:8px 16px;cursor:pointer}
+.mode button.on{background:#3DFFA8;color:#04291C}
+@media(min-width:760px){.who{grid-template-columns:1fr 1fr}}
 .feat{display:grid;gap:12px;margin-top:34px}
 .f{display:flex;gap:16px;align-items:flex-start;padding:20px 22px}
 .f h3{font-size:18px;font-weight:500;margin-bottom:2px}
@@ -254,7 +266,7 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
     <div>
       <div class="lbl">Assistente financeiro no WhatsApp</div>
       <h1>Seus gastos no WhatsApp, <span class="g">no automático</span></h1>
-      <p class="sub">Mande o gasto por texto, áudio ou foto do comprovante. Seu assistente anota na hora e avisa quanto vai sobrar no mês.</p>
+      <p class="sub">Mande o gasto por texto, áudio ou foto do comprovante. Seu assistente anota na hora, separa o que é da casa e do trabalho e avisa quanto vai sobrar no mês.</p>
       <div class="hcta">
         <a class="cta" href="#oferta">Quero meu assistente · R$ 37 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <p class="micro">Preço de lançamento até 31/12 · pagamento único</p>
@@ -297,6 +309,18 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
   </div>
 </section>
 
+<!-- PRA QUEM E -->
+<section>
+  <div class="wrap rel">
+    <div class="lbl">Pra quem é</div>
+    <h2>Pra sua casa. <span class="g">E pro seu trabalho.</span></h2>
+    <div class="who reveal">
+      <div class="wc glass"><span class="tag">Pra sua casa</span><h3>Contas e gastos do dia a dia</h3><ul><li>Luz, aluguel, mercado e aquele lanche: tudo anotado em segundos</li><li>Aviso 1 dia antes de cada conta vencer</li><li>"Consigo comprar?" respondido com números</li></ul></div>
+      <div class="wc glass hi"><span class="tag">Pro seu trabalho</span><h3>Pra quem trabalha por conta própria</h3><ul><li>Separa o que é da casa e o que é do trabalho, sozinho</li><li>Mostra seu lucro real e quanto falta pra sua meta do mês</li><li>Lembra quem te deve, com a mensagem de cobrança pronta</li><li>Recibo em PDF pra mandar pro cliente</li></ul></div>
+    </div>
+  </div>
+</section>
+
 <!-- COMO FUNCIONA -->
 <section>
   <div class="glow" aria-hidden="true" style="left:-240px;top:40px;width:640px;height:640px;background:radial-gradient(circle,rgba(10,122,80,.3),transparent 65%)"></div>
@@ -305,7 +329,7 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
     <h2>Três passos e <span class="g">pronto</span></h2>
     <div class="steps reveal">
       <div class="step glass"><span class="num">1</span><div><h3>Baixe o Muse e siga o guia</h3><p>O Muse é o app de IA onde seu assistente vai funcionar. O vídeo mostra cada toque, do download à configuração.</p></div></div>
-      <div class="step glass"><span class="num">2</span><div><h3>Responda algumas perguntas</h3><p>Contas, salário, parcelas e cartão. Pode ser por áudio. Ele monta seu painel sozinho.</p></div></div>
+      <div class="step glass"><span class="num">2</span><div><h3>Responda algumas perguntas</h3><p>Contas, renda, cartão e, se quiser, seu trabalho. Pode ser por áudio. Ele monta seu painel sozinho.</p></div></div>
       <div class="step glass"><span class="num">3</span><div><h3>Use pelo WhatsApp</h3><p>Mande "mercado 126 no cartão", um áudio ou a foto do Pix. O painel se atualiza na hora.</p></div></div>
     </div>
   </div>
@@ -336,6 +360,8 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
       <div class="f glass"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></div><div><h3>Responde "consigo comprar?"</h3><p>Simula à vista e parcelado e mostra os próximos meses.</p></div></div>
       <div class="f glass"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M2 10h20"/></svg></div><div><h3>Cartão e parcelas sob controle</h3><p>Fatura do mês, parcelas que avançam sozinhas e o que já está comprometido.</p></div></div>
       <div class="f glass"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div><div><h3>Resumo de domingo e fechamento</h3><p>Toda semana e todo dia 1: quanto entrou, saiu e sobrou.</p></div></div>
+      <div class="f glass"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></div><div><h3>Casa e trabalho separados</h3><p>Pra quem trabalha por conta: lucro real, preço certo e meta do dia.</p></div></div>
+      <div class="f glass"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3H8a2 2 0 0 0-2 2v16l3-2 3 2 3-2 3 2V5a2 2 0 0 0-2-2z"/><path d="M9 8h6M9 12h6"/></svg></div><div><h3>Quem te deve e recibo em PDF</h3><p>Controle do fiado com cobrança pronta e recibo pra mandar pro cliente.</p></div></div>
     </div>
   </div>
 </section>
@@ -349,11 +375,16 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
     <div class="demo reveal">
       <div class="try">
         <p class="trylbl">Toque numa pergunta e veja a resposta 👇</p>
+        <div class="mode" role="tablist"><button class="on" data-m="casa">Pra casa</button><button data-m="trab">Pro trabalho</button></div>
         <div class="qchips" role="tablist">
           <button class="qc on" data-q="0">Consigo comprar um celular de 2 mil?</button>
           <button class="qc" data-q="1">Gastei 45 no mercado</button>
           <button class="qc" data-q="2">Como tá o mês?</button>
           <button class="qc" data-q="3">O que vence essa semana?</button>
+          <button class="qc" data-q="4" hidden>Atendi a Ana, 60 no Pix</button>
+          <button class="qc" data-q="5" hidden>Quanto falta pra minha meta?</button>
+          <button class="qc" data-q="6" hidden>Quanto o trabalho rendeu?</button>
+          <button class="qc" data-q="7" hidden>Quem me deve?</button>
         </div>
         <div class="chat glass" id="trychat" aria-live="polite"></div>
       </div>
@@ -474,7 +505,11 @@ var Q=[
  {q:'consigo comprar um celular de 2 mil?',a:'Dá, mas à vista aperta.',r:[['Sem o celular','sobram R$ 1.252',''],['À vista','faltam R$ 748','neg'],['Em 10x','sobram R$ 1.052','pos']],v:'Parcelado: tranquilo'},
  {q:'gastei 45 no mercado',a:'Anotei R$ 45,00 em Mercado, no Pix.',r:[['Mercado no mês','R$ 457 de R$ 800',''],['Saldo agora','R$ 4.185','pos']],v:'Dentro do limite'},
  {q:'como tá o mês?',a:'Seu mês até agora:',r:[['Entrou','R$ 3.800','pos'],['Saiu','R$ 2.140','neg'],['Contas a vencer','R$ 1.700',''],['Previsão fim do mês','sobram R$ 1.252','pos']],v:'Mês sob controle'},
- {q:'o que vence essa semana?',a:'Essa semana vencem 3 contas:',r:[['Seg 15 · Aluguel','R$ 1.100',''],['Qua 17 · Internet','R$ 100',''],['Sex 19 · Cartão','R$ 500','']],v:'Te aviso 1 dia antes de cada uma'}
+ {q:'o que vence essa semana?',a:'Essa semana vencem 3 contas:',r:[['Seg 15 · Aluguel','R$ 1.100',''],['Qua 17 · Internet','R$ 100',''],['Sex 19 · Cartão','R$ 500','']],v:'Te aviso 1 dia antes de cada uma'},
+ {q:'atendi a Ana, 60 no Pix',a:'Anotei R$ 60,00 em Serviços, no Pix.',r:[['Tipo','Trabalho','pos'],['Clientes no mês','23',''],['Lucro do trabalho','R$ 1.180','pos']],v:'Ana salva na sua lista de clientes'},
+ {q:'quanto falta pra minha meta?',a:'Sua meta: R$ 3.000 limpos no mês.',r:[['Lucro até agora','R$ 1.180','pos'],['Falta','R$ 1.820','neg'],['Por dia até o dia 31','R$ 114','']],v:'Umas 2 clientes por dia'},
+ {q:'quanto o trabalho rendeu?',a:'Seu trabalho este mês:',r:[['Entrou','R$ 1.380','pos'],['Material e transporte','R$ 200','neg'],['Lucro','R$ 1.180','pos'],['Pagou das contas da casa','62%','']],v:'Lucro por cliente: R$ 51'},
+ {q:'quem me deve?',a:'2 clientes te devem:',r:[['Bruna · há 3 dias','R$ 60',''],['Carla · há 9 dias','R$ 120','']],v:'Quer a mensagem de cobrança pronta?'}
 ];
 var box=document.getElementById('trychat'),cs=[].slice.call(document.querySelectorAll('.qc')),tm=[],n=0;
 function esc(t){return t}
@@ -486,6 +521,8 @@ function render(i,instant){tm.forEach(clearTimeout);tm=[];var d=Q[i];
  tm.push(setTimeout(function(){var t=box.querySelector('.tdots');if(t)t.remove();box.insertAdjacentHTML('beforeend',ans)},1100));}
 cs.forEach(function(c){c.addEventListener('click',function(){var i=+c.dataset.q;cs.forEach(function(x){x.classList.toggle('on',x===c)});render(i);n++;try{if(window.fbq)fbq('trackCustom','DemoInterativa',{pergunta:Q[i].q,toques:n})}catch(e){}})});
 render(0,true);
+var ms=[].slice.call(document.querySelectorAll('.mode button'));
+ms.forEach(function(m){m.addEventListener('click',function(){var t=m.dataset.m==='trab';ms.forEach(function(x){x.classList.toggle('on',x===m)});cs.forEach(function(c){var w=+c.dataset.q>=4;c.hidden=(w!==t);c.classList.remove('on')});var first=t?4:0;cs[first].classList.add('on');render(first);try{if(window.fbq)fbq('trackCustom','DemoModo',{modo:m.dataset.m})}catch(e){}})});
 })();
 </script>
 </body>
