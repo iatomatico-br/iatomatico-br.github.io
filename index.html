@@ -332,6 +332,7 @@ footer p+p{margin-top:10px}
 .quote .who b{color:#fff;font-weight:500;display:block}
 
 </style>
+<script>try{if(/[?&]teste=1/.test(location.search))localStorage.setItem('iat_teste','1');if(/[?&]teste=0/.test(location.search))localStorage.removeItem('iat_teste');window.__iatTeste=localStorage.getItem('iat_teste')==='1'}catch(e){}</script>
 <!-- Meta Pixel IAtomatico -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -378,7 +379,7 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
 </section>
 
 <!-- CALCULADORA -->
-<section class="emerald" id="conta">
+<section class="emerald" id="conta" data-sec="conta">
   <div class="wrap rel">
     <div class="lbl">Faça a conta agora</div>
     <h2 id="ch2" style="margin-top:12px">Quanto vai <span class="g">sobrar</span> no fim do mês?</h2>
@@ -396,7 +397,7 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
 </section>
 
 <!-- PROVA -->
-<section>
+<section data-sec="prova">
   <div class="glow" aria-hidden="true" style="right:-260px;top:40px;width:700px;height:700px;background:radial-gradient(circle,rgba(10,122,80,.3),transparent 65%)"></div>
   <div class="wrap rel proof">
     <div class="ptxt">
@@ -414,7 +415,7 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
 
 
 <!-- DEPOIMENTO -->
-<section style="padding-top:0">
+<section style="padding-top:0" data-sec="depo">
   <div class="wrap rel">
     <div class="quote glass reveal"><span class="qm" aria-hidden="true">&ldquo;</span>
       <p class="q">Mando os prints da Uber e da 99 e o gasto de gasolina, e ele me diz quanto sobrou de verdade. Num dia de dezembro, entraram <b>R$&nbsp;856,09</b> nos dois apps, e foi ele que me mostrou quanto daquilo era lucro.</p>
@@ -424,7 +425,7 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
 </section>
 
 <!-- COMO FUNCIONA -->
-<section>
+<section data-sec="como">
   <div class="wrap rel">
     <div class="lbl">Como funciona</div>
     <h2 style="margin-top:12px">Configura uma vez. <span class="g">Usa todo dia.</span></h2>
@@ -437,7 +438,7 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
 </section>
 
 <!-- DEMO INTERATIVA -->
-<section class="light">
+<section class="light" data-sec="demo">
   <div class="wrap rel">
     <div class="lbl">Teste aqui</div>
     <h2 style="margin-top:12px">Você pergunta, <span class="g">ele responde</span></h2>
@@ -466,7 +467,7 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
 </section>
 
 <!-- RECURSOS -->
-<section>
+<section data-sec="recursos">
   <div class="wrap rel">
     <div class="lbl">O que vem configurado</div>
     <h2 style="margin-top:12px">Um mês inteiro <span class="g">no automático</span></h2>
@@ -482,7 +483,7 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
 </section>
 
 <!-- COMPARATIVO -->
-<section style="padding-top:0">
+<section style="padding-top:0" data-sec="comparativo">
   <div class="wrap rel">
     <div class="lbl">Por que no WhatsApp</div>
     <h2 style="margin-top:12px">Sem planilha. <span class="g">Sem app pra lembrar.</span></h2>
@@ -497,7 +498,7 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
 </section>
 
 <!-- OFERTA -->
-<section id="oferta">
+<section id="oferta" data-sec="oferta">
   <div class="glow" aria-hidden="true" style="left:50%;top:60px;transform:translateX(-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(10,122,80,.35),transparent 65%)"></div>
   <div class="wrap rel">
     <div style="text-align:center"><div class="lbl">Kit Finanças no Automático</div><h2 style="margin-top:12px">Seu assistente pronto, <span class="g">por R$ 37</span></h2>
@@ -521,7 +522,7 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
 </section>
 
 <!-- FAQ -->
-<section class="light">
+<section class="light" data-sec="faq">
   <div class="wrap rel">
     <div style="text-align:center"><div class="lbl">Dúvidas</div><h2 style="margin-top:12px">Perguntas <span class="g">frequentes</span></h2></div>
     <div class="faq reveal">
@@ -538,7 +539,7 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
 </section>
 
 <!-- FINAL -->
-<section class="final" id="final">
+<section class="final" id="final" data-sec="final">
   <div class="glow" aria-hidden="true" style="left:50%;top:0;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(10,122,80,.45),transparent 65%)"></div>
   <div class="wrap rel">
     <img src="assets/theo.png" alt="" width="190" height="190" loading="lazy">
@@ -560,7 +561,7 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
 <script>
 (function(){
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-function track(n,p){try{if(window.fbq)fbq('trackCustom',n,p||{})}catch(e){}}
+function track(n,p){if(window.__iatTeste){console.log('[teste]',n,p||{});return}try{if(window.fbq)fbq('trackCustom',n,p||{})}catch(e){}}
 /* ---------- textos por publico ---------- */
 var TX={
  casa:{l:'Finanças da casa',h:'Seus gastos no WhatsApp, <span class="g">no automático</span>',s:'Mande por texto, áudio ou foto. Ele anota na hora e avisa quanto vai sobrar no fim do mês.',f:'Seu dinheiro organizado <span class="g">sem esforço</span>'},
@@ -608,7 +609,7 @@ var PV={
 };
 var pvid=document.getElementById('pvid'),pvbox=document.getElementById('pvbox'),snd=document.getElementById('snd'),pvset='';
 function buildProof(k){var P=k==='mot'?PV.mot:PV.def;if(pvset===P.src)return;pvset=P.src;pvid.src=P.src;pvid.poster=P.poster;pvbox.className='pv '+P.cls;document.getElementById('ph2').innerHTML=P.h;document.getElementById('pp').textContent=P.p;document.getElementById('ptag').textContent=P.t;snd.hidden=!P.snd;pvid.muted=true;snd.textContent='🔊 Ativar som';if(pvVisible)pvid.play().catch(function(){})}
-var pvVisible=false;new IntersectionObserver(function(e){pvVisible=e[0].isIntersecting;if(pvVisible){pvid.play().catch(function(){});track('VideoProva',{})}else pvid.pause()},{threshold:.4}).observe(pvbox);
+var pvVisible=false;new IntersectionObserver(function(e){pvVisible=e[0].isIntersecting;if(pvVisible){pvid.play().catch(function(){});if(!window.__vp){window.__vp=1;track('VideoProva',{})}}else pvid.pause()},{threshold:.4}).observe(pvbox);
 snd.addEventListener('click',function(){pvid.muted=!pvid.muted;if(!pvid.muted){pvid.currentTime=0;pvid.play()}snd.textContent=pvid.muted?'🔊 Ativar som':'🔇 Sem som';track('VideoSom',{})});
 
 /* ---------- troca de publico ---------- */
@@ -653,6 +654,25 @@ function demoMode(m,user){var t=m==='trab';ms.forEach(function(x){x.classList.to
 ms.forEach(function(m){m.addEventListener('click',function(){demoMode(m.dataset.m,true)})});
 window.__demoMode=function(m){demoMode(m,false)};
 window.__setMode(window.__K0,false);
+})();
+</script>
+<script>
+/* ---------- funil: ate onde a pessoa chegou ---------- */
+(function(){
+function t(n,p){if(window.__iatTeste){console.log('[teste]',n,p||{});return}try{if(window.fbq)fbq('trackCustom',n,p||{})}catch(e){}}
+var done={};function once(n,p){if(done[n])return;done[n]=1;t(n,p)}
+var map=[['conta','Pag02_Calculadora'],['prova','Pag03_Video'],['depo','Pag04_Depoimento'],['como','Pag05_ComoFunciona'],['demo','Pag06_Demo'],['recursos','Pag07_Recursos'],['comparativo','Pag08_Comparativo'],['oferta','Pag09_Oferta'],['faq','Pag10_FAQ'],['final','Pag11_Final']];
+var start=Date.now(),vis=0,last=Date.now(),hidden=document.visibilityState==='hidden';
+function ativo(){return vis+(hidden?0:Date.now()-last)}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){vis+=Date.now()-last;hidden=true}else{last=Date.now();hidden=false}});
+if('IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var n=e.target.getAttribute('data-funil');once(n,{seg:Math.round(ativo()/1000)});io.unobserve(e.target)}})},{rootMargin:'0px 0px -45% 0px',threshold:0});
+ map.forEach(function(m){var el=document.querySelector('[data-sec="'+m[0]+'"]');if(el){el.setAttribute('data-funil',m[1]);io.observe(el)}});
+}
+[10,30,60,120].forEach(function(s){(function chk(){if(ativo()>=s*1000){once('Tempo_'+s+'s')}else setTimeout(chk,1000)})()});
+var mx=0;window.addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-innerHeight;if(h<=0)return;var p=Math.round(scrollY/h*100);[25,50,75,90].forEach(function(q){if(p>=q&&mx<q){once('Rolou_'+q)}});if(p>mx)mx=p},{passive:true});
+[].forEach.call(document.querySelectorAll('.faq details'),function(d,i){d.addEventListener('toggle',function(){if(d.open)t('FAQ_Abriu',{pergunta:d.querySelector('summary').innerText.slice(0,60)})})});
+[].forEach.call(document.querySelectorAll('a[href*="wa.me"],a[href*="whatsapp"]'),function(a){a.addEventListener('click',function(){t('CliqueWhatsApp',{})})});
 })();
 </script>
 </body>
