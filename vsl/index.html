@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050E0C">
+<title>Quanto sobra do que você ganha? | IAtomático</title>
+<meta name="description" content="Seu assistente financeiro no WhatsApp: mande entradas, gastos e contas e saiba quanto sobra este mês e no próximo. R$ 37, pagamento único.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050E0C;--line:rgba(255,255,255,.10);--soft:#B7C6C0;--mute:#7F918A;--g4:#3DFFA8;--g6:#12C981;--grad:linear-gradient(90deg,#3DFFA8,#12C981)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);scroll-behavior:smooth;overflow-x:clip}
+body{font:300 17px/1.55 Geist,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:620px;margin:0 auto;padding:0 20px}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top{display:flex;justify-content:center;padding:18px 0 6px;font-weight:500;letter-spacing:-.01em}
+.top b{color:var(--g4);font-weight:500}
+.hero{position:relative;text-align:center;padding:14px 0 34px;overflow-x:clip}
+.hero:before{content:"";position:absolute;left:50%;top:120px;width:760px;height:760px;transform:translateX(-50%);background:radial-gradient(circle,rgba(10,122,80,.38),transparent 62%);pointer-events:none;z-index:-1}
+.kick{font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--g4)}
+h1{font-size:clamp(30px,7.6vw,44px);font-weight:400;line-height:1.08;letter-spacing:-.03em;margin-top:12px}
+.vbox{position:relative;width:100%;max-width:340px;margin:22px auto 0;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#0D1A17;border:1.5px solid rgba(61,255,168,.35);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(61,255,168,.14)}
+.vbox video{width:100%;height:100%;object-fit:cover;display:block}
+.snd{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 18px;background:rgba(5,14,12,.78);color:#fff;font:500 15px Geist,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18)}
+.snd i{width:9px;height:9px;border-radius:50%;background:var(--g4);box-shadow:0 0 0 0 rgba(61,255,168,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(61,255,168,0)}100%{box-shadow:0 0 0 0 rgba(61,255,168,0)}}
+.vbox.unmuted .snd{opacity:0;pointer-events:none}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:420px;margin:24px auto 0;min-height:60px;padding:0 24px;border-radius:999px;background:var(--grad);color:#050E0C;font-weight:500;font-size:18px;text-decoration:none;box-shadow:0 0 44px rgba(61,255,168,.32);transition:transform .15s}
+.cta:active{transform:scale(.98)}
+.micro{margin-top:10px;font-size:13.5px;color:var(--mute)}
+section{padding:46px 0}
+h2{font-size:clamp(25px,6vw,32px);font-weight:400;line-height:1.12;letter-spacing:-.025em}
+.list{margin-top:22px;display:grid;gap:12px}
+.it{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.it .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(61,255,168,.14);color:var(--g4);font-family:"Geist Mono",monospace;font-size:13px}
+.it b{display:block;font-weight:500;color:#fff}
+.it span{color:var(--soft);font-size:15.5px}
+.offer{margin-top:24px;padding:28px 22px;border-radius:26px;background:linear-gradient(160deg,rgba(10,122,80,.55),rgba(4,41,28,.92));border:1.5px solid rgba(61,255,168,.55);text-align:center}
+.price{font-size:64px;font-weight:300;letter-spacing:-.04em;line-height:1;margin-top:8px}
+.pnote{color:var(--soft);font-size:15px;margin-top:6px}
+.req{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:var(--soft);text-align:left;line-height:1.5}
+.req b{color:#fff;font-weight:500}
+.gbox{display:flex;gap:12px;align-items:center;margin-top:14px;padding:16px 18px;border-radius:18px;border:1.5px dashed rgba(61,255,168,.45);font-size:15px;color:var(--soft);text-align:left}
+.gbox svg{flex:none;width:30px;height:30px}
+.gbox b{color:#fff;font-weight:500}
+.faq{margin-top:18px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:18px 28px 18px 0;position:relative;font-weight:400}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:4px;top:16px;color:var(--g4);font-size:20px}
+details[open] summary:after{content:"–"}
+details p{padding:0 0 18px;color:var(--soft);font-size:15.5px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12.5px;color:var(--mute)}
+footer p+p{margin-top:8px}
+.fixbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(5,14,12,.98) 65%,rgba(5,14,12,0));transform:translateY(110%);transition:transform .25s}
+.fixbar.on{transform:none}
+.fixbar .cta{margin:0 auto;min-height:54px;font-size:17px}
+body{padding-bottom:84px}
+</style>
+<script>try{if(/[?&]teste=1/.test(location.search))localStorage.setItem('iat_teste','1');if(/[?&]teste=0/.test(location.search))localStorage.removeItem('iat_teste');window.__iatTeste=localStorage.getItem('iat_teste')==='1'}catch(e){}</script>
+<!-- Meta Pixel IAtomatico -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',{content_name:'Financas no Automatico - pagina B video',value:37,currency:'BRL'});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=934579932981622&ev=PageView&noscript=1"/></noscript>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="top"><span><b>IA</b>tomático</span></div>
+
+  <section class="hero" data-b="topo">
+    <div class="kick" id="kick">Seu dinheiro no WhatsApp</div>
+    <h1 id="h1">Você trabalha muito. <span class="g">Mas sabe quanto sobra?</span></h1>
+    <div class="vbox" id="vbox">
+      <video id="vid" src="../assets/vsl.mp4" poster="../assets/vsl.jpg" muted autoplay loop playsinline preload="auto"></video>
+      <button class="snd" id="snd" type="button"><i></i>Toque pra ouvir</button>
+    </div>
+    <a class="cta buy" data-o="video" href="#oferta">Quero meu assistente · R$ 37</a>
+    <p class="micro">Pagamento único · sem mensalidade · 7 dias de garantia</p>
+  </section>
+
+  <section data-b="resultado" style="padding-top:10px">
+    <h2>O que muda no seu dia</h2>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section id="oferta" data-b="oferta" style="padding-top:10px">
+    <h2 style="text-align:center">Seu assistente no WhatsApp, <span class="g">por R$ 37</span></h2>
+    <div class="offer">
+      <div class="kick">Pagamento único</div>
+      <div class="price">R$ 37</div>
+      <div class="pnote">sem mensalidade · Pix ou cartão</div>
+      <a class="cta buy" data-o="oferta" id="buy" href="https://pay.kiwify.com.br/uG9L7ac?src=pagina_b">Quero meu assistente · R$ 37</a>
+      <p class="req"><b>Pra ativar:</b> você instala o Muse, app de IA gratuito, uma única vez. A área de membros mostra cada passo em vídeo. Depois, é tudo pelo WhatsApp.</p>
+    </div>
+    <div class="gbox"><svg viewBox="0 0 24 24" fill="none" stroke="#3DFFA8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Garantia de 7 dias.</b> Use no seu dia a dia e, se não gostar, devolvemos 100% do valor.</span></div>
+  </section>
+
+  <section data-b="faq" style="padding-top:10px">
+    <h2>Dúvidas rápidas</h2>
+    <div class="faq">
+      <details><summary>Preciso instalar alguma coisa?</summary><p>Uma vez só: o Muse, um app de IA gratuito, onde o assistente fica ativado. Leva uns 15 minutos com o vídeo. Depois, o dia a dia é todo pelo WhatsApp.</p></details>
+      <details><summary>Esse app de IA é pago?</summary><p>Ele tem plano gratuito, com limite de uso, e o assistente foi feito pra caber nesse limite no dia a dia. Os R$ 37 são pagos uma única vez, pra IAtomático.</p></details>
+      <details><summary>Ele entra na minha conta do banco?</summary><p>Não. Ele não acessa banco e não faz Pix. Só anota o que você manda, por isso nunca pede senha.</p></details>
+      <details><summary>Serve pra empresa ou só pra pessoa física?</summary><p>Pros dois. Em casa ele cuida de gastos e contas. No negócio ele anota receita, custos e quem te deve, e mostra o lucro.</p></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><b style="color:var(--soft);font-weight:400">IAtomático</b> · Suporte: WhatsApp (11) 97183-3402 · contato.iatomatico@gmail.com</p>
+    <p>O apresentador e o robô do vídeo foram criados com IA. A IAtomático não é afiliada, patrocinada nem endossada pela Meta. Muse e WhatsApp são marcas da Meta Platforms, Inc.</p>
+    <p>O assistente organiza as informações que você mesmo envia e não é consultoria financeira. Valores são ilustrativos.</p>
+  </footer>
+</div>
+
+<div class="fixbar" id="fixbar"><a class="cta buy" data-o="barra" href="#oferta">Quero meu assistente · R$ 37</a></div>
+
+<script>
+(function(){
+function t(n,p){if(window.__iatTeste){console.log('[teste]',n,p||{});return}try{if(window.fbq)fbq('trackCustom',n,p||{})}catch(e){}}
+var done={};function once(n,p){if(done[n])return;done[n]=1;t(n,p)}
+var MQ=location.search+location.hash,K=/modo=mot|#motorista/.test(MQ)?'mot':(/modo=trab|#negocio/.test(MQ)?'trab':'casa');
+var TX={
+ casa:{k:'Finanças da casa',h:'O problema não é quanto você ganha. <span class="g">É pra onde ele vai.</span>',l:[
+  ['Manda o gasto na hora','"mercado 126 no cartão", um áudio ou a foto do Pix. Ele anota sozinho.'],
+  ['Sabe quanto sobra no mês','Pergunta "quanto sobra?" e ele responde com as contas que ainda vão vencer.'],
+  ['Enxerga fevereiro antes de chegar','Parcelas e contas fixas já somadas nos próximos meses.'],
+  ['Não esquece conta','Aviso no WhatsApp 1 dia antes de cada vencimento.']]},
+ trab:{k:'Pro seu negócio',h:'Faturar não é lucrar. <span class="g">Saiba o que sobra.</span>',l:[
+  ['Fecha o caixa numa mensagem','"vendi 640 hoje, 420 no Pix". Ele soma o dia e o mês.'],
+  ['Separa custo de lucro','Fornecedor, material e despesas anotados, lucro do mês na hora.'],
+  ['Ninguém fica te devendo','"quem tá me devendo?" e ele lista com valor e data.'],
+  ['Enxerga os próximos meses','Contas fixas e parcelas já somadas em janeiro e fevereiro.']]},
+ mot:{k:'Pra motorista de app',h:'Faturamento não é lucro. <span class="g">Saiba o que sobra.</span>',l:[
+  ['Manda o print dos apps','Uber e 99 somados sem calculadora.'],
+  ['Lucro real do dia','Ele tira a gasolina e mostra quanto sobrou e quanto deu por hora.'],
+  ['Semana e mês sem planilha','Resumo no domingo e no fim do mês, sem você pedir.'],
+  ['Contas do carro no radar','Parcela, seguro e IPVA lembrados antes de vencer.']]}
+};
+var T=TX[K];document.getElementById('kick').textContent=T.k;document.getElementById('h1').innerHTML=T.h;
+document.getElementById('list').innerHTML=T.l.map(function(x,i){return '<div class="it"><span class="n">0'+(i+1)+'</span><div><b>'+x[0]+'</b><span>'+x[1]+'</span></div></div>'}).join('');
+/* video */
+var v=document.getElementById('vid'),vb=document.getElementById('vbox'),sb=document.getElementById('snd'),marks={};
+sb.addEventListener('click',function(){v.muted=false;v.loop=false;v.currentTime=0;v.play();vb.classList.add('unmuted');once('B_VideoSom',{modo:K})});
+v.addEventListener('click',function(){if(v.muted){sb.click()}else if(v.paused){v.play()}else{v.pause()}});
+v.addEventListener('timeupdate',function(){if(v.muted||!v.duration)return;var p=v.currentTime/v.duration*100;[25,50,75,95].forEach(function(q){if(p>=q&&!marks[q]){marks[q]=1;once('B_Video'+q,{modo:K})}})});
+v.addEventListener('ended',function(){v.loop=true;v.muted=true;v.play();vb.classList.remove('unmuted')});
+/* cliques e checkout */
+var buy=document.getElementById('buy');buy.href=buy.href+'&utm_content='+K;
+[].forEach.call(document.querySelectorAll('.buy'),function(a){a.addEventListener('click',function(){t('B_CliqueComprar',{origem:a.dataset.o,modo:K})})});
+/* funil */
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){once('B_'+e.target.getAttribute('data-b'),{modo:K});io.unobserve(e.target)}})},{rootMargin:'0px 0px -40% 0px'});[].forEach.call(document.querySelectorAll('[data-b]'),function(s){if(s.getAttribute('data-b')!=='topo')io.observe(s)})}
+var vis=0,last=Date.now(),hid=document.visibilityState==='hidden';function at(){return vis+(hid?0:Date.now()-last)}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){vis+=Date.now()-last;hid=true}else{last=Date.now();hid=false}});
+[10,30,60].forEach(function(s){(function c(){if(at()>=s*1000)once('B_Tempo'+s+'s',{modo:K});else setTimeout(c,1000)})()});
+[].forEach.call(document.querySelectorAll('details'),function(d){d.addEventListener('toggle',function(){if(d.open)t('B_FAQ',{pergunta:d.querySelector('summary').innerText.slice(0,50)})})});
+/* barra fixa */
+var fb=document.getElementById('fixbar'),of=document.getElementById('oferta');
+function ub(){var r=of.getBoundingClientRect(),inOf=r.top<innerHeight&&r.bottom>0;fb.classList.toggle('on',scrollY>520&&!inOf)}addEventListener('scroll',ub,{passive:true});ub();
+})();
+</script>
+</body>
+</html>
