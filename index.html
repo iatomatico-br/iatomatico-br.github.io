@@ -331,6 +331,21 @@ footer p+p{margin-top:10px}
 .quote .who i{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#3DFFA8,#0A7A50);display:grid;place-items:center;font-style:normal;font-weight:500;color:#04291C}
 .quote .who b{color:#fff;font-weight:500;display:block}
 
+.rsub{color:var(--soft);margin-top:10px;max-width:560px}
+.res{display:grid;gap:14px;margin-top:30px}
+@media(min-width:860px){.res{grid-template-columns:repeat(3,1fr)}}
+.rc{padding:20px 18px 22px;display:flex;flex-direction:column;gap:10px}
+.rc .rk{font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--g4);opacity:.85}
+.rc .ru{align-self:flex-end;max-width:88%;background:#005C4B;color:#E9EDEF;padding:9px 12px;border-radius:14px 4px 14px 14px;font-size:15px;line-height:1.4}
+.rc .ra{align-self:flex-start;max-width:92%;background:#1F2C33;color:#E9EDEF;padding:9px 12px;border-radius:4px 14px 14px 14px;font-size:15px;line-height:1.45}
+.rc .ra b{color:#3DFFA8;font-weight:500}
+.rc .rr{margin-top:4px;font-size:15.5px;color:#fff;font-weight:400}
+.rpills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.rpills span{font-size:14px;color:var(--soft);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 13px}
+.rnote{margin-top:14px;font-size:12.5px;color:var(--mute)}
+.inote{margin-top:14px;font-size:14px;color:var(--soft);line-height:1.5;text-align:left;border-top:1px solid var(--line);padding-top:14px}
+.inote b{color:#fff;font-weight:500}
+
 </style>
 <script>try{if(/[?&]teste=1/.test(location.search))localStorage.setItem('iat_teste','1');if(/[?&]teste=0/.test(location.search))localStorage.removeItem('iat_teste');window.__iatTeste=localStorage.getItem('iat_teste')==='1'}catch(e){}</script>
 <!-- Meta Pixel IAtomatico -->
@@ -358,11 +373,11 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
       <div class="lbl" id="hlbl">Finanças da casa</div>
       <h1 id="hh1">Seus gastos no WhatsApp, <span class="g">no automático</span></h1>
       <p class="sub" id="hsub">Mande por texto, áudio ou foto. Ele anota na hora e avisa quanto vai sobrar no fim do mês.</p>
-      <div class="hsw" role="tablist" aria-label="Pra quem é"><button class="on" data-k="casa">Casa</button><button data-k="trab">Trabalho por conta</button><button data-k="mot">Motorista de app</button></div>
+      <div class="hsw" role="tablist" aria-label="Pra quem é"><button class="on" data-k="casa">Casa</button><button data-k="trab">Meu negócio</button><button data-k="mot">Motorista de app</button></div>
       <div class="hcta">
         <a class="cta buy" data-o="topo" href="#oferta">Quero meu assistente · R$ 37 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <p class="micro">Pagamento único · acesso na hora · 7 dias de garantia</p>
-        <p class="mnote"><svg viewBox="0 0 24 24" fill="none" stroke="#3DFFA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><span>Funciona no <b>Muse</b>, app de IA, e no seu <b>WhatsApp</b>. Um vídeo mostra cada toque da configuração.</span></p>
+        <p class="micro">Pagamento único · sem mensalidade · 7 dias de garantia</p>
+        <p class="mnote"><svg viewBox="0 0 24 24" fill="none" stroke="#3DFFA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg><span>Tudo pelo seu <b>WhatsApp</b>: texto, áudio, foto ou print.</span></p>
         <div class="trust"><span class="tc"><svg viewBox="0 0 24 24" fill="none" stroke="#3DFFA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Sem senha de banco</span><span class="tc"><svg viewBox="0 0 24 24" fill="none" stroke="#3DFFA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Suporte no WhatsApp</span></div>
       </div>
     </div>
@@ -378,21 +393,15 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
   </div>
 </section>
 
-<!-- CALCULADORA -->
-<section class="emerald" id="conta" data-sec="conta">
+<!-- RESULTADO -->
+<section class="emerald" data-sec="result">
   <div class="wrap rel">
-    <div class="lbl">Faça a conta agora</div>
-    <h2 id="ch2" style="margin-top:12px">Quanto vai <span class="g">sobrar</span> no fim do mês?</h2>
-    <div class="calc">
-      <div class="cin glass" id="cin"></div>
-      <div class="cout" aria-live="polite">
-        <div class="k" id="ck">Sobra prevista</div>
-        <div class="big" id="cbig">R$ 0</div>
-        <div class="cgrid" id="cgrid"></div>
-        <p class="cmsg" id="cmsg"></p>
-        <p class="csafe">Simulação com os seus números. Nada é salvo nem enviado.</p>
-      </div>
-    </div>
+    <div class="lbl" id="rlbl">O que você tem no dia a dia</div>
+    <h2 style="margin-top:12px" id="rh2">Você manda. <span class="g">Ele resolve.</span></h2>
+    <p class="rsub">Tudo numa conversa de WhatsApp. Sem planilha, sem app pra abrir.</p>
+    <div class="res" id="rescards"></div>
+    <div class="rpills"><span>Texto, áudio, foto ou print</span><span>Aviso 1 dia antes de cada conta</span><span>Resumo da semana e do mês</span><span>"Consigo comprar?" com a conta feita</span></div>
+    <p class="rnote">Valores de exemplo</p>
   </div>
 </section>
 
@@ -403,7 +412,7 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
     <div class="ptxt">
       <div class="lbl">Funcionando de verdade</div>
       <h2 style="margin-top:12px" id="ph2">Nada de tela inventada. <span class="g">É o WhatsApp.</span></h2>
-      <p id="pp">Gravação da tela: o WhatsApp é conectado e o primeiro gasto já sai anotado, com a pergunta certa pra separar conta fixa, parcela ou gasto único.</p>
+      <p id="pp">Gravação da tela: o primeiro gasto mandado no WhatsApp já sai anotado, com a pergunta certa pra separar conta fixa, parcela ou gasto único.</p>
       <span class="ptag"><i></i><span id="ptag">Gravação real da tela</span></span>
     </div>
     <div class="pv h" id="pvbox">
@@ -420,19 +429,6 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
     <div class="quote glass reveal"><span class="qm" aria-hidden="true">&ldquo;</span>
       <p class="q">Mando os prints da Uber e da 99 e o gasto de gasolina, e ele me diz quanto sobrou de verdade. Num dia de dezembro, entraram <b>R$&nbsp;856,09</b> nos dois apps, e foi ele que me mostrou quanto daquilo era lucro.</p>
       <div class="who"><i>G</i><span><b>Gustavo, motorista de app em São Paulo</b>equipe IAtomático</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- COMO FUNCIONA -->
-<section data-sec="como">
-  <div class="wrap rel">
-    <div class="lbl">Como funciona</div>
-    <h2 style="margin-top:12px">Configura uma vez. <span class="g">Usa todo dia.</span></h2>
-    <div class="steps tl reveal">
-      <div class="step glass"><span class="num">1</span><div><h3>Compra e recebe o guia</h3><p>O acesso chega no seu e-mail na hora, com os vídeos passo a passo.</p><span class="time">NA HORA</span></div></div>
-      <div class="step glass"><span class="num">2</span><div><h3>Configura no Muse</h3><p>Instala o Muse, app de IA, e responde umas perguntas sobre suas contas e seu trabalho. Pode ser por áudio.</p><span class="time">UNS 15 MINUTOS, UMA VEZ</span></div></div>
-      <div class="step glass"><span class="num">3</span><div><h3>Usa pelo WhatsApp</h3><p>Manda "mercado 126 no cartão", um áudio ou a foto do Pix. Pergunta "quanto sobra?" quando quiser.</p><span class="time">TODO DIA</span></div></div>
     </div>
   </div>
 </section>
@@ -466,58 +462,29 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
   </div>
 </section>
 
-<!-- RECURSOS -->
-<section data-sec="recursos">
-  <div class="wrap rel">
-    <div class="lbl">O que vem configurado</div>
-    <h2 style="margin-top:12px">Um mês inteiro <span class="g">no automático</span></h2>
-    <div class="feat reveal">
-      <div class="f glass"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg></div><div><h3>Anota por texto, áudio ou foto</h3><p>Até o comprovante do Pix e o print dos ganhos: ele lê o valor e a data.</p></div></div>
-      <div class="f glass"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 15l3-3 3 2 4-5"/></svg></div><div><h3>Previsão do mês</h3><p>Saldo, o que ainda vence e quanto vai sobrar no dia 31.</p></div></div>
-      <div class="f glass"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div><div><h3>Avisa antes de vencer</h3><p>Lembrete 1 dia antes de cada conta, direto no WhatsApp.</p></div></div>
-      <div class="f glass"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></div><div><h3>Responde "consigo comprar?"</h3><p>Simula à vista e parcelado, com cartão e parcelas na conta.</p></div></div>
-      <div class="f glass"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></div><div><h3>Casa e trabalho separados</h3><p>Lucro real, meta do dia e quem te deve, com recibo em PDF.</p></div></div>
-      <div class="f glass"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div><div><h3>Resumo de domingo e do mês</h3><p>Quanto entrou, saiu e sobrou, sem você pedir.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- COMPARATIVO -->
-<section style="padding-top:0" data-sec="comparativo">
-  <div class="wrap rel">
-    <div class="lbl">Por que no WhatsApp</div>
-    <h2 style="margin-top:12px">Sem planilha. <span class="g">Sem app pra lembrar.</span></h2>
-    <div class="cmp glass reveal"><table>
-      <tr><th></th><th>Planilha</th><th>App de finanças</th><th class="us">Seu assistente</th></tr>
-      <tr><td>Anotar um gasto</td><td>Abrir, achar a linha, digitar</td><td>Abrir o app, escolher categoria</td><td class="us">Uma mensagem ou áudio</td></tr>
-      <tr><td>Saber quanto sobra</td><td>Montar a fórmula</td><td>Procurar o relatório</td><td class="us">Perguntar "quanto sobra?"</td></tr>
-      <tr><td>Conta vencendo</td><td>Você que lembra</td><td>Notificação do app</td><td class="us">Aviso no WhatsApp 1 dia antes</td></tr>
-      <tr><td>Quanto custa</td><td>Grátis, mas dá trabalho</td><td>Até R$ 35 por mês</td><td class="us"><b>R$ 37 uma vez</b></td></tr>
-    </table></div>
-  </div>
-</section>
-
 <!-- OFERTA -->
 <section id="oferta" data-sec="oferta">
   <div class="glow" aria-hidden="true" style="left:50%;top:60px;transform:translateX(-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(10,122,80,.35),transparent 65%)"></div>
   <div class="wrap rel">
-    <div style="text-align:center"><div class="lbl">Kit Finanças no Automático</div><h2 style="margin-top:12px">Seu assistente pronto, <span class="g">por R$ 37</span></h2>
+    <div style="text-align:center"><div class="lbl">Finanças no Automático</div><h2 style="margin-top:12px">Seu assistente no WhatsApp, <span class="g">por R$ 37</span></h2>
       <p class="anchor">Apps de controle financeiro cobram até <b>R$ 35 por mês</b>. Aqui você paga uma vez.</p></div>
     <div class="one reveal">
       <div class="pname">Pagamento único</div>
       <div class="pprice">R$ 37</div>
       <div class="pnote">sem mensalidade · Pix ou cartão</div>
       <div class="incl">
-        <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#050E0C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Assistente financeiro configurado do jeito certo, sem você mexer em IA</div>
-        <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#050E0C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Painel com saldo, contas, cartão e previsão do mês</div>
-        <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#050E0C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Casa e trabalho separados: lucro real, meta do dia e quem te deve</div>
-        <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#050E0C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Guia em vídeo, do download do Muse ao primeiro gasto anotado</div>
-        <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#050E0C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Suporte no WhatsApp se travar na configuração</div>
+        <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#050E0C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Anota gastos e receitas por texto, áudio, foto ou print</div>
+        <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#050E0C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Te diz quanto sobra, quanto lucrou e quanto falta pra meta</div>
+        <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#050E0C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Avisa no WhatsApp 1 dia antes de cada conta</div>
+        <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#050E0C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Resumo da semana e do mês, sem você pedir</div>
+        <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#050E0C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Painel com saldo, contas e previsão do mês</div>
+        <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#050E0C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Suporte no WhatsApp com a gente</div>
       </div>
+      <p class="inote"><b>Pra ativar:</b> você instala o Muse, app de IA gratuito, uma única vez. A área de membros mostra cada passo em vídeo. Depois, é tudo pelo WhatsApp.</p>
       <a class="cta buy" data-o="oferta" href="https://pay.kiwify.com.br/uG9L7ac">Quero meu assistente · R$ 37 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <div class="pay"><span>Pix</span><span>Cartão de crédito</span><span>Acesso imediato por e-mail</span></div>
+      <div class="pay"><span>Pix</span><span>Cartão de crédito</span><span>Acesso na hora por e-mail</span></div>
     </div>
-    <div class="gbox"><svg viewBox="0 0 24 24" fill="none" stroke="#3DFFA8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Garantia de 7 dias.</b> Configure, use no seu dia a dia e, se não gostar, devolvemos 100% do valor. É só pedir.</span></div>
+    <div class="gbox"><svg viewBox="0 0 24 24" fill="none" stroke="#3DFFA8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Garantia de 7 dias.</b> Use no seu dia a dia e, se não gostar, devolvemos 100% do valor. É só pedir.</span></div>
   </div>
 </section>
 
@@ -526,14 +493,13 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
   <div class="wrap rel">
     <div style="text-align:center"><div class="lbl">Dúvidas</div><h2 style="margin-top:12px">Perguntas <span class="g">frequentes</span></h2></div>
     <div class="faq reveal">
-      <details><summary>O que é o Muse? Preciso pagar por ele?</summary><p>O Muse é um app de IA, e é nele que o seu assistente funciona. Ele tem plano gratuito, com limite de uso, e o kit foi feito pra caber nesse limite no dia a dia.</p></details>
-      <details><summary>Já uso o Muse. Serve pra mim?</summary><p>Serve, e fica ainda mais rápido: você pula a instalação e vai direto pra configuração do assistente.</p></details>
-      <details><summary>Preciso entender de tecnologia?</summary><p>Não. O vídeo mostra cada toque, e a configuração é responder perguntas simples sobre suas contas, por texto ou áudio.</p></details>
-      <details><summary>Funciona no iPhone e no Android?</summary><p>Sim. O Muse tem app para os dois e também abre no computador. O uso do dia a dia é pelo WhatsApp.</p></details>
+      <details><summary>Preciso instalar alguma coisa?</summary><p>Uma vez só: o Muse, um app de IA gratuito, onde o assistente fica ativado. A área de membros mostra cada passo em vídeo e leva uns 15 minutos. Depois disso, o dia a dia é todo pelo WhatsApp.</p></details>
+      <details><summary>Esse app de IA é pago?</summary><p>Ele tem plano gratuito, com limite de uso, e o assistente foi feito pra caber nesse limite no dia a dia. Os R$ 37 são pagos uma única vez, pra IAtomático.</p></details>
+      <details><summary>Serve pra empresa ou só pra pessoa física?</summary><p>Serve pros dois. Na casa ele cuida dos gastos e contas. No negócio ele anota receita, custos e quem te deve, e mostra o lucro. Dá pra usar os dois juntos, separados.</p></details>
       <details><summary>Ele entra na minha conta do banco?</summary><p>Não. O assistente não acessa banco e não faz Pix. Ele só anota o que você manda, por isso nunca pede senha.</p></details>
-      <details><summary>Tem mensalidade?</summary><p>Não. Você paga R$ 37 uma vez e o assistente fica configurado no seu Muse.</p></details>
-      <details><summary>E se eu travar em algum passo?</summary><p>Chama a gente no WhatsApp que ajudamos. Depois de configurado, o próprio assistente tira suas dúvidas a qualquer hora.</p></details>
-      <details><summary>Como recebo o kit?</summary><p>Logo após o pagamento, chega no seu e-mail o acesso à área do kit, com os vídeos passo a passo.</p></details>
+      <details><summary>Funciona no iPhone e no Android?</summary><p>Sim, nos dois. O uso do dia a dia é pelo WhatsApp.</p></details>
+      <details><summary>Tem mensalidade?</summary><p>Não. Você paga R$ 37 uma vez.</p></details>
+      <details><summary>E se eu tiver dúvida?</summary><p>Chama a gente no WhatsApp que ajudamos. Depois de ativado, o próprio assistente tira suas dúvidas a qualquer hora.</p></details>
     </div>
   </div>
 </section>
@@ -552,8 +518,8 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
 <footer>
   <div class="wrap">
     <p><b style="color:var(--soft);font-weight:400">IAtomático</b> · Suporte: WhatsApp (11) 97183-3402 · contato.iatomatico@gmail.com</p>
-    <p>A IAtomático não é afiliada, patrocinada nem endossada pela Meta. Muse e WhatsApp são marcas da Meta Platforms, Inc. O Kit Finanças é a configuração de um assistente financeiro dentro do Muse, app de IA, com guia em vídeo, painel e suporte da IAtomático.</p>
-    <p>O kit organiza as informações que você mesmo envia e não é consultoria financeira. Valores mostrados nesta página são ilustrativos, exceto no vídeo de uso real.</p>
+    <p>A IAtomático não é afiliada, patrocinada nem endossada pela Meta. Muse e WhatsApp são marcas da Meta Platforms, Inc. O Finanças no Automático é um assistente financeiro ativado dentro do Muse, app de IA, e usado pelo WhatsApp, com guia em vídeo, painel e suporte da IAtomático.</p>
+    <p>O assistente organiza as informações que você mesmo envia e não é consultoria financeira. Valores mostrados nesta página são ilustrativos, exceto no vídeo de uso real.</p>
   </div>
 </footer>
 <div class="fixbar" id="fixbar"><a class="cta buy" data-o="barra" href="#oferta">Quero meu assistente · R$ 37</a></div>
@@ -564,8 +530,8 @@ var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches
 function track(n,p){if(window.__iatTeste){console.log('[teste]',n,p||{});return}try{if(window.fbq)fbq('trackCustom',n,p||{})}catch(e){}}
 /* ---------- textos por publico ---------- */
 var TX={
- casa:{l:'Finanças da casa',h:'Seus gastos no WhatsApp, <span class="g">no automático</span>',s:'Mande por texto, áudio ou foto. Ele anota na hora e avisa quanto vai sobrar no fim do mês.',f:'Seu dinheiro organizado <span class="g">sem esforço</span>'},
- trab:{l:'Pra quem trabalha por conta',h:'Quanto você <span class="g">lucrou de verdade</span> este mês?',s:'Anote atendimentos, vendas e custos pelo WhatsApp. Ele separa casa e trabalho e mostra quanto falta pra sua meta.',f:'Seu lucro de verdade, <span class="g">todo dia</span>'},
+ casa:{l:'Finanças da casa',h:'Seus gastos no WhatsApp, <span class="g">no automático</span>',s:'Mande o gasto do dia por texto, áudio ou foto. Ele anota na hora e te diz quanto vai sobrar no fim do mês.',f:'Seu dinheiro organizado <span class="g">sem esforço</span>'},
+ trab:{l:'Pra quem tem negócio',h:'Quanto seu negócio <span class="g">lucrou hoje?</span>',s:'Mande a receita do dia, os custos e quem ficou devendo. Ele fecha o caixa e mostra o lucro do mês, sem planilha.',f:'Seu caixa fechado, <span class="g">todo dia</span>'},
  mot:{l:'Pra motorista de app',h:'Quanto sobrou hoje? <span class="g">Ele te responde.</span>',s:'Manda o print da Uber e da 99 e o gasto de gasolina. Ele soma tudo e mostra seu lucro de verdade, do dia e por hora.',f:'Faturamento não é lucro. <span class="g">Saiba o que sobra.</span>'}
 };
 var CH={"casa": ["<div class=\"b bu audio m\"><span class=\"pl\"></span><span class=\"wv\"></span><span class=\"d\">0:04</span><span class=\"t\">08:12 <svg viewBox=\"0 0 16 11\" fill=\"none\" stroke=\"#53BDEB\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M1 6l3 3 6-7M6 8l1 1 6-7\"/></svg></span></div>", "<div class=\"b ba m\" data-say=\"anotado!\">Anotei <b>R$ 40</b> de gasolina. Nubank agora: R$ 1.730.<span class=\"t\">08:12</span></div>", "<div class=\"b bu pix m\"><span class=\"rcpt\"><span class=\"rh\">Comprovante Pix</span><span class=\"rv\">R$ 85,90</span><span class=\"rl\"></span><span class=\"rl s\"></span></span><span class=\"t\">12:31 <svg viewBox=\"0 0 16 11\" fill=\"none\" stroke=\"#53BDEB\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M1 6l3 3 6-7M6 8l1 1 6-7\"/></svg></span></div>", "<div class=\"b ba m\" data-say=\"achei o valor no Pix\">Anotei <b>R$ 85,90</b> no Mercado, pelo comprovante. Mercado no mês: R$ 412 de R$ 800.<span class=\"t\">12:31</span></div>", "<div class=\"b bu m\">como está o mês?<span class=\"t\">21:05 <svg viewBox=\"0 0 16 11\" fill=\"none\" stroke=\"#53BDEB\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M1 6l3 3 6-7M6 8l1 1 6-7\"/></svg></span></div>", "<div class=\"b ba m\" data-say=\"previsão pronta\">Se seguir assim, sobram <b>R$ 1.252</b> no dia 31. Esta semana ainda vence a internet, R$ 99,90.<span class=\"t\">21:05</span></div>"], "trab": ["<div class=\"b bu m\">atendi a Ana, 60 no Pix<span class=\"t\">10:20 <svg viewBox=\"0 0 16 11\" fill=\"none\" stroke=\"#53BDEB\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M1 6l3 3 6-7M6 8l1 1 6-7\"/></svg></span></div>", "<div class=\"b ba m\" data-say=\"cliente salva\">Anotei <b>R$ 60</b> no Trabalho. Ana salva nos seus clientes.<span class=\"t\">10:20</span></div>", "<div class=\"b bu m\">comprei esmalte, 38<span class=\"t\">14:05 <svg viewBox=\"0 0 16 11\" fill=\"none\" stroke=\"#53BDEB\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M1 6l3 3 6-7M6 8l1 1 6-7\"/></svg></span></div>", "<div class=\"b ba m\" data-say=\"custo do trabalho\">Anotei <b>R$ 38</b> em Material, no Trabalho.<span class=\"t\">14:05</span></div>", "<div class=\"b bu m\">quanto falta pra minha meta?<span class=\"t\">19:30 <svg viewBox=\"0 0 16 11\" fill=\"none\" stroke=\"#53BDEB\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M1 6l3 3 6-7M6 8l1 1 6-7\"/></svg></span></div>", "<div class=\"b ba m\" data-say=\"meta calculada\">Lucro do mês: <b>R$ 1.180</b>. Faltam R$ 1.820, umas 2 clientes por dia.<span class=\"t\">19:30</span></div>"], "mot": ["<div class=\"b bu pix m\"><span class=\"rcpt\"><span class=\"rh\">Ganhos Uber hoje</span><span class=\"rv\">R$ 634,86</span><span class=\"rl\"></span><span class=\"rl s\"></span></span><span class=\"t\">23:40 <svg viewBox=\"0 0 16 11\" fill=\"none\" stroke=\"#53BDEB\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M1 6l3 3 6-7M6 8l1 1 6-7\"/></svg></span></div>", "<div class=\"b ba m\" data-say=\"somei tudo\">Anotei <b>R$ 634,86</b> do Uber. Com os R$ 221,23 da 99, hoje deu <b>R$ 856,09</b>. Quanto foi de gasolina?<span class=\"t\">23:40</span></div>", "<div class=\"b bu audio m\"><span class=\"pl\"></span><span class=\"wv\"></span><span class=\"d\">0:03</span><span class=\"t\">23:41 <svg viewBox=\"0 0 16 11\" fill=\"none\" stroke=\"#53BDEB\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M1 6l3 3 6-7M6 8l1 1 6-7\"/></svg></span></div>", "<div class=\"b ba m\" data-say=\"lucro real\">Anotei <b>R$ 130,59</b> de gasolina. Sobrou <b>R$ 725,50</b> hoje, uns R$ 63 por hora.<span class=\"t\">23:41</span></div>"]};
@@ -581,31 +547,28 @@ function show(i,g){if(g!==gen)return;
 if(!rm)list.closest('.wa').classList.add('anim');
 var io=new IntersectionObserver(function(e){if(e[0].isIntersecting&&!started&&!rm){started=true;show(1,gen)}},{threshold:.3});io.observe(list.closest('.wa'));
 
-/* ---------- calculadora ---------- */
-var BR=function(v){var n=Math.round(Math.abs(v));return (v<0?'− ':'')+'R$ '+n.toLocaleString('pt-BR')};
-var CALC={
- casa:{t:'Quanto vai <span class="g">sobrar</span> no fim do mês?',k:'Sobra prevista no dia 31',
-  f:[['r','Sua renda no mês',1000,10000,100,3500,1],['c','Contas fixas (aluguel, luz, cartão…)',0,6000,50,1800,1],['d','Gasto do dia a dia, por dia',10,200,5,45,1]],
-  calc:function(v){var g=v.d*30,s=v.r-v.c-g;return{big:s,grid:[['Contas fixas',BR(v.c)],['Dia a dia no mês',BR(g)]],msg:s>=0?'Nesse ritmo sobram <b>'+BR(s)+'</b>. Seu assistente refaz essa conta a cada gasto que você manda.':'Nesse ritmo faltam <b>'+BR(-s)+'</b>. Ele te avisa antes, enquanto ainda dá pra ajustar.'}}},
- trab:{t:'Quanto falta pra <span class="g">sua meta</span>?',k:'Seu lucro real no mês',
-  f:[['e','Quanto entrou no mês',0,15000,100,4000,1],['c','Custos do trabalho (material, transporte…)',0,6000,50,900,1],['m','Sua meta de lucro',1000,15000,100,5000,1],['d','Dias de trabalho que faltam',1,26,1,10,0]],
-  calc:function(v){var l=v.e-v.c,f=Math.max(0,v.m-l);return{big:l,grid:[['Falta pra meta',BR(f)],['Por dia',f>0?BR(f/v.d):'Meta batida']],msg:f>0?'Faltam <b>'+BR(f)+'</b>: uns <b>'+BR(f/v.d)+' por dia</b> de lucro. É isso que ele te manda toda manhã.':'Meta batida! Ele separa o que é seu e o que é do trabalho, sozinho.'}}},
- mot:{t:'Quanto sobra <span class="g">de verdade</span> no seu dia?',k:'Seu lucro de hoje',
-  f:[['e','Ganhos do dia (Uber + 99)',100,900,10,350,1],['g','Gasolina',0,300,5,110,1],['o','Outros gastos (lavagem, comida…)',0,150,5,20,1],['h','Horas online',2,14,1,9,0]],
-  calc:function(v){var l=v.e-v.g-v.o,p=v.e>0?Math.round(l/v.e*100):0;return{big:l,grid:[['Por hora',BR(l/v.h)],['Ficou com você',p+'%']],msg:'Dos <b>'+BR(v.e)+'</b> que entraram, sobraram <b>'+BR(l)+'</b>. No fim do dia você manda os prints e a gasolina, e ele faz essa conta sozinho.'}}}
+/* ---------- resultados por publico ---------- */
+var RES={
+ casa:{l:'Pra sua casa',h:'Você manda o gasto. <span class="g">Ele te diz quanto sobra.</span>',c:[
+  ['De manhã','gasolina 40 no débito','Anotei <b>R$ 40</b>. Sobram <b>R$ 1.252</b> até o dia 31.','Saber na hora quanto ainda pode gastar'],
+  ['No almoço','📷 foto do comprovante do Pix','Pix de <b>R$ 85,90</b> na farmácia, anotado.','Nada esquecido, sem digitar valor'],
+  ['À noite','o que vence essa semana?','Aluguel na segunda e internet na quarta. <b>Te aviso 1 dia antes.</b>','Nenhuma conta paga com atraso']]},
+ trab:{l:'Pro seu negócio',h:'Você manda a receita. <span class="g">Ele fecha o caixa.</span>',c:[
+  ['Fim do dia','vendi 640 hoje, 420 no Pix e 220 no cartão','Receita de hoje: <b>R$ 640</b>. No mês: <b>R$ 9.480</b>.','Caixa do dia fechado numa mensagem'],
+  ['Na compra','paguei 380 de fornecedor','Custo anotado. Lucro do mês até agora: <b>R$ 4.210</b>.','Lucro de verdade, não só faturamento'],
+  ['Na cobrança','quem tá me devendo?','Ana <b>R$ 60</b> desde dia 10. Bruno <b>R$ 120</b> desde dia 14.','Nenhum fiado esquecido']]},
+ mot:{l:'Pra motorista de app',h:'Você manda os prints. <span class="g">Ele te dá o lucro.</span>',c:[
+  ['Fim do turno','📷 print da Uber e da 99','Hoje entraram <b>R$ 412</b> nos dois apps. Quanto foi de gasolina?','Os dois apps somados sem calculadora'],
+  ['Em seguida','gasolina 110','Lucro de hoje: <b>R$ 302</b>. Deu <b>R$ 33 por hora</b>.','O que sobrou de verdade, não o que entrou'],
+  ['No domingo','como foi a semana?','Semana: <b>R$ 1.870</b> de lucro. Seu melhor dia foi sexta.','Saber quais dias valem a pena rodar']]}
 };
-var cin=document.getElementById('cin'),cbig=document.getElementById('cbig'),cgrid=document.getElementById('cgrid'),cmsg=document.getElementById('cmsg'),cused=false;
-function fmt(f,v){return f[6]?BR(v):String(v)}
-function buildCalc(k){var C=CALC[k];document.getElementById('ch2').innerHTML=C.t;document.getElementById('ck').textContent=C.k;
- cin.innerHTML=C.f.map(function(f){return '<div class="rg"><label for="c_'+f[0]+'">'+f[1]+'<output id="o_'+f[0]+'">'+fmt(f,f[5])+'</output></label><input type="range" id="c_'+f[0]+'" min="'+f[2]+'" max="'+f[3]+'" step="'+f[4]+'" value="'+f[5]+'"></div>'}).join('');
- C.f.forEach(function(f){var el=document.getElementById('c_'+f[0]);el.addEventListener('input',function(){upd(k);if(!cused){cused=true;track('Calculadora',{modo:k})}})});upd(k)}
-function upd(k){var C=CALC[k],v={};C.f.forEach(function(f){var el=document.getElementById('c_'+f[0]);v[f[0]]=+el.value;document.getElementById('o_'+f[0]).textContent=fmt(f,+el.value);el.style.setProperty('--p',((el.value-f[2])/(f[3]-f[2])*100)+'%')});
- var r=C.calc(v);cbig.textContent=BR(r.big);cbig.classList.toggle('neg',r.big<0);cgrid.innerHTML=r.grid.map(function(g){return '<div><span>'+g[0]+'</span><b>'+g[1]+'</b></div>'}).join('');cmsg.innerHTML=r.msg}
+function buildRes(k){var R=RES[k];document.getElementById('rlbl').textContent=R.l;document.getElementById('rh2').innerHTML=R.h;
+ document.getElementById('rescards').innerHTML=R.c.map(function(c){return '<div class="rc glass"><span class="rk">'+c[0]+'</span><div class="ru">'+c[1]+'</div><div class="ra">'+c[2]+'</div><div class="rr">'+c[3]+'</div></div>'}).join('')}
 
 /* ---------- prova ---------- */
 var PV={
  mot:{src:'assets/dia-real-uber.mp4',poster:'assets/dia-real-uber.jpg',cls:'v',h:'Um dia real de corrida. <span class="g">Números de verdade.</span>',p:'Gravado em São Paulo: os ganhos da Uber e da 99 e a gasolina viram lucro do dia e meta, em segundos.',t:'Uso real · São Paulo',snd:true},
- def:{src:'assets/demo-whatsapp.mp4',poster:'assets/demo-whatsapp.jpg',cls:'h',h:'Nada de tela inventada. <span class="g">É o WhatsApp.</span>',p:'Gravação da tela: o WhatsApp é conectado e o primeiro gasto já sai anotado, com a pergunta certa pra separar conta fixa, parcela ou gasto único.',t:'Gravação real da tela',snd:false}
+ def:{src:'assets/demo-whatsapp.mp4',poster:'assets/demo-whatsapp.jpg',cls:'h',h:'Nada de tela inventada. <span class="g">É o WhatsApp.</span>',p:'Gravação da tela: o primeiro gasto mandado no WhatsApp já sai anotado, com a pergunta certa pra separar conta fixa, parcela ou gasto único.',t:'Gravação real da tela',snd:false}
 };
 var pvid=document.getElementById('pvid'),pvbox=document.getElementById('pvbox'),snd=document.getElementById('snd'),pvset='';
 function buildProof(k){var P=k==='mot'?PV.mot:PV.def;if(pvset===P.src)return;pvset=P.src;pvid.src=P.src;pvid.poster=P.poster;pvbox.className='pv '+P.cls;document.getElementById('ph2').innerHTML=P.h;document.getElementById('pp').textContent=P.p;document.getElementById('ptag').textContent=P.t;snd.hidden=!P.snd;pvid.muted=true;snd.textContent='🔊 Ativar som';if(pvVisible)pvid.play().catch(function(){})}
@@ -616,7 +579,7 @@ snd.addEventListener('click',function(){pvid.muted=!pvid.muted;if(!pvid.muted){p
 var hb=[].slice.call(document.querySelectorAll('.hsw button'));
 function setMode(k,user){cur=k;var T=TX[k];document.getElementById('hlbl').textContent=T.l;document.getElementById('hh1').innerHTML=T.h;document.getElementById('hsub').textContent=T.s;document.getElementById('fh2').innerHTML=T.f;
  hb.forEach(function(x){x.classList.toggle('on',x.dataset.k===k)});gen++;typing.classList.remove('on');build(k);if(started&&!rm)show(1,gen);
- buildCalc(k);buildProof(k);if(window.__demoMode)window.__demoMode(k==='casa'?'casa':'trab');if(user)track('HeroModo',{modo:k})}
+ buildRes(k);buildProof(k);if(window.__demoMode)window.__demoMode(k==='casa'?'casa':'trab');if(user)track('HeroModo',{modo:k})}
 hb.forEach(function(b){b.addEventListener('click',function(){if(b.dataset.k!==cur)setMode(b.dataset.k,true)})});
 var MQ=location.search,K0=/[?&]modo=mot|#motorista/.test(MQ+location.hash)?'mot':(/[?&]modo=trab|#trabalho/.test(MQ+location.hash)?'trab':'casa');
 window.__K0=K0;
@@ -661,7 +624,7 @@ window.__setMode(window.__K0,false);
 (function(){
 function t(n,p){if(window.__iatTeste){console.log('[teste]',n,p||{});return}try{if(window.fbq)fbq('trackCustom',n,p||{})}catch(e){}}
 var done={};function once(n,p){if(done[n])return;done[n]=1;t(n,p)}
-var map=[['conta','Pag02_Calculadora'],['prova','Pag03_Video'],['depo','Pag04_Depoimento'],['como','Pag05_ComoFunciona'],['demo','Pag06_Demo'],['recursos','Pag07_Recursos'],['comparativo','Pag08_Comparativo'],['oferta','Pag09_Oferta'],['faq','Pag10_FAQ'],['final','Pag11_Final']];
+var map=[['result','Pag02_Resultados'],['prova','Pag03_Video'],['depo','Pag04_Depoimento'],['demo','Pag05_Demo'],['oferta','Pag06_Oferta'],['faq','Pag07_FAQ'],['final','Pag08_Final']];
 var start=Date.now(),vis=0,last=Date.now(),hidden=document.visibilityState==='hidden';
 function ativo(){return vis+(hidden?0:Date.now()-last)}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){vis+=Date.now()-last;hidden=true}else{last=Date.now();hidden=false}});
