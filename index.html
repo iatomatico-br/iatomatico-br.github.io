@@ -345,6 +345,10 @@ footer p+p{margin-top:10px}
 .rnote{margin-top:14px;font-size:12.5px;color:var(--mute)}
 .inote{margin-top:14px;font-size:14px;color:var(--soft);line-height:1.5;text-align:left;border-top:1px solid var(--line);padding-top:14px}
 .inote b{color:#fff;font-weight:500}
+.inote .steps{margin:10px 0 8px;padding:0;list-style:none;counter-reset:st}
+.inote .steps li{counter-increment:st;position:relative;padding:6px 0 6px 34px;color:#E8F0EC}
+.inote .steps li::before{content:counter(st);position:absolute;left:0;top:5px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:500 12.5px "Geist Mono",ui-monospace,monospace;color:#050E0C;background:var(--g4)}
+.inote p{margin:0}
 
 
 /* sonhos */
@@ -542,7 +546,9 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
         <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#050E0C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Painel com saldo, contas e previsão do mês</div>
         <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#050E0C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Suporte no WhatsApp com a gente</div>
       </div>
-      <p class="inote"><b>Pra ativar:</b> você instala o Muse, app de IA gratuito, uma única vez. A área de membros mostra cada passo em vídeo. Depois, é tudo pelo WhatsApp.</p>
+      <div class="inote"><b>Como funciona</b>
+        <ol class="steps"><li>Baixe o Muse, app gratuito, uma única vez.</li><li>Toque no link enviado e cole o texto pronto.</li><li>Depois, é tudo pelo WhatsApp, no dia a dia.</li></ol>
+        <p>Tem vídeo de cada passo. <b>Travou? A gente ativa junto pelo WhatsApp.</b></p></div>
       <a class="cta buy" data-o="oferta" href="https://pay.kiwify.com.br/uG9L7ac">Quero meu assistente · R$ 37 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <div class="pay"><span>Pix</span><span>Cartão de crédito</span><span>Acesso na hora por e-mail</span></div>
     </div>
@@ -555,7 +561,7 @@ fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',
   <div class="wrap rel">
     <div style="text-align:center"><div class="lbl">Dúvidas</div><h2 style="margin-top:12px">Perguntas <span class="g">frequentes</span></h2></div>
     <div class="faq reveal">
-      <details><summary>Preciso instalar alguma coisa?</summary><p>Uma vez só: o Muse, um app de IA gratuito, onde o assistente fica ativado. A área de membros mostra cada passo em vídeo e leva uns 15 minutos. Depois disso, o dia a dia é todo pelo WhatsApp.</p></details>
+      <details><summary>Preciso instalar alguma coisa?</summary><p>Sim, o Muse, um app gratuito, só para a ativação: você baixa, toca no link que a gente manda e cola um texto pronto. Depois, o dia a dia é todo pelo WhatsApp.</p></details>
       <details><summary>Esse app de IA é pago?</summary><p>Ele tem plano gratuito, com limite de uso, e o assistente foi feito pra caber nesse limite no dia a dia. Os R$ 37 são pagos uma única vez, pra IAtomático.</p></details>
       <details><summary>Serve pra empresa ou só pra pessoa física?</summary><p>Serve pros dois. Na casa ele cuida dos gastos e contas. No negócio ele anota receita, custos e quem te deve, e mostra o lucro. Dá pra usar os dois juntos, separados.</p></details>
       <details><summary>Ele guarda o dinheiro por mim?</summary><p>Não. Ele não mexe no seu dinheiro: mostra quanto sobra e quanto falta pra sua meta, e a decisão de guardar é sua. Você separa onde preferir.</p></details>
