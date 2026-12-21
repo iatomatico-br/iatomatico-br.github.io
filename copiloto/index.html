@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050E0C">
+<title>Seu Copiloto | Assistente virtual do motorista de app | IAtomático</title>
+<meta name="description" content="Você traça a meta, o Seu Copiloto ajuda a chegar. Prints da Uber e da 99, meta dividida por dia e ajuda com hotel e mercado, tudo pelo WhatsApp. R$ 37, pagamento único.">
+<meta property="og:title" content="Seu Copiloto | IAtomático">
+<meta property="og:description" content="Você traça a meta. Seu Copiloto ajuda a chegar. R$ 37, pagamento único, sem mensalidade.">
+<meta property="og:image" content="https://iatomatico-br.github.io/assets/dia-real-uber.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050E0C;--raised:#0D1A17;--glass:rgba(255,255,255,.06);--gb:rgba(255,255,255,.14);--line:rgba(255,255,255,.10);--ink:#fff;--soft:#B7C6C0;--mute:#7F918A;--g4:#3DFFA8;--g6:#12C981;--g8:#0A7A50;--g9:#04291C;--grad:linear-gradient(90deg,#3DFFA8,#12C981)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);scroll-behavior:smooth;overflow-x:clip}
+body{position:relative;overflow-x:clip;font:300 17px/1.55 Geist,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.lbl{font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--g4)}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:var(--glass);border:1.5px solid var(--gb);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:24px}
+h1,h2{font-weight:300;letter-spacing:-.03em;line-height:1.05}
+h2{font-size:clamp(32px,6vw,52px)}
+.sub2{color:var(--soft);font-size:18px;max-width:600px;margin-top:14px}
+.center{text-align:center}.center .sub2{margin-left:auto;margin-right:auto}
+section{position:relative;padding:72px 0;overflow-x:clip}
+.glow{position:absolute;border-radius:50%;pointer-events:none;z-index:0;filter:blur(10px)}
+.rel{position:relative;z-index:1}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.brand{font-size:21px;font-weight:400;letter-spacing:-.01em;text-decoration:none}.brand b{color:var(--g4);font-weight:500}
+.brand small{font-size:12px;color:var(--mute);margin-left:8px;font-family:"Geist Mono",monospace;letter-spacing:.08em}
+.tlink{font-size:14px;font-weight:500;text-decoration:none;padding:9px 16px;border-radius:999px;border:1.5px solid var(--gb);background:var(--glass)}
+
+.hero{padding:22px 0 64px}
+.hgrid{display:grid;gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,7.4vw,70px);margin:16px 0}
+.hero p.sub{font-size:clamp(17px,2.4vw,20px);color:var(--soft);max-width:500px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 30px;border-radius:999px;background:var(--grad);color:#050E0C;font-weight:500;font-size:18px;text-decoration:none;box-shadow:0 0 44px rgba(61,255,168,.32);transition:transform .15s}
+.cta:hover{transform:translateY(-1px)}
+.cta svg{width:20px;height:20px}
+.hcta{margin-top:26px}
+.trust{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tc{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--soft);padding:6px 10px;border-radius:999px;border:1px solid var(--gb);background:var(--glass)}
+.tc svg{width:15px;height:15px}
+
+/* telefone do heroi */
+.phone{max-width:330px;margin:0 auto;border-radius:38px;padding:10px;background:#0B1714;border:1.5px solid rgba(255,255,255,.18);box-shadow:0 0 90px rgba(61,255,168,.18)}
+.scr{border-radius:30px;overflow:hidden;background:#0B141A}
+.wh{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#13231D;border-bottom:1px solid rgba(255,255,255,.06)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#04291C;font-weight:500;font-size:14px}
+.wn b{display:block;font-weight:500;font-size:15px}.wn span{font-size:12px;color:var(--g4)}
+.wbody{padding:14px 12px 18px;display:flex;flex-direction:column;gap:8px;min-height:380px}
+.hb{opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
+.hb.on{opacity:1;transform:none}
+.wday{align-self:center;font:500 11px "Geist Mono",monospace;letter-spacing:.12em;color:var(--mute);background:rgba(255,255,255,.05);padding:4px 10px;border-radius:8px}
+
+/* baloes */
+.bb{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.4}
+.bb.me{align-self:flex-end;background:#1F6B4C;color:#fff;border-bottom-right-radius:5px}
+.bb.bot{align-self:flex-start;background:#15291F;border:1px solid rgba(61,255,168,.22);border-bottom-left-radius:5px;color:#E8F0EC}
+.bb.bot b{color:var(--g4);font-weight:500}
+.mchat{padding:14px;border-radius:18px;background:#0B1714;border:1px solid rgba(61,255,168,.18);display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.ex{font-size:12.5px;color:var(--mute);margin-top:10px}
+
+/* dor */
+.pains{display:grid;gap:14px;margin-top:34px}
+.pain{padding:24px}
+.pain h3{font-size:20px;font-weight:500;margin:12px 0 6px}
+.pain p{color:var(--soft);font-size:16px}
+.ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(61,255,168,.10);border:1.5px solid rgba(61,255,168,.32);flex:none}
+.ic svg{width:24px;height:24px}
+
+/* funcoes */
+.feat{display:grid;gap:14px;margin-top:34px}
+.f{padding:22px}
+.fh{display:flex;gap:14px;align-items:center}
+.f h3{font-size:19px;font-weight:500}
+.f p.d{color:var(--soft);font-size:15.5px;margin-top:10px}
+.fnote{margin-top:22px;font-size:13px;color:var(--mute);text-align:center}
+.swipe{display:none;font-size:13px;color:var(--g4);margin-top:18px}
+@media(max-width:759px){.feat{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:22px -22px 0;padding:0 22px 10px;gap:12px;scrollbar-width:none}.feat::-webkit-scrollbar{display:none}.feat .f{flex:0 0 86%;scroll-snap-align:center}.swipe{display:block}}
+
+/* objetivo */
+.obj{display:grid;gap:30px;margin-top:34px;align-items:start}
+.tabs{display:inline-flex;gap:6px;padding:5px;border-radius:999px;border:1.5px solid var(--gb);background:var(--glass)}
+.tabs button{font:500 15px Geist,system-ui,sans-serif;color:var(--soft);background:none;border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
+.tabs button.on{background:var(--grad);color:#050E0C}
+.ochat{max-width:440px}
+.ochat .bb{font-size:15.5px}
+.ochat[hidden]{display:none}
+.osteps{display:grid;gap:12px}
+.ost{display:flex;gap:14px;align-items:flex-start;padding:18px 20px}
+.ost .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:500 13px "Geist Mono",monospace;color:#050E0C;background:var(--g4)}
+.ost b{display:block;font-weight:500;font-size:17px}
+.ost span{color:var(--soft);font-size:15px}
+
+/* prova */
+.proof{display:grid;gap:30px;align-items:center;margin-top:10px}
+.pv{position:relative;margin:0 auto;border-radius:30px;padding:9px;background:#0B1714;border:1.5px solid rgba(255,255,255,.18);box-shadow:0 0 90px rgba(61,255,168,.16);max-width:300px}
+.pv video{display:block;width:100%;border-radius:22px;background:#0b141a;aspect-ratio:9/16}
+.ptxt p.cap{color:var(--soft);font-size:17px;margin-top:14px;max-width:460px}
+.ptag{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;color:var(--g4);border:1px solid rgba(61,255,168,.35);border-radius:999px;padding:6px 12px}
+.ptag i{width:8px;height:8px;border-radius:50%;background:#FF4D4D}
+.quote{margin-top:22px;padding:26px 24px;border-radius:24px;position:relative}
+.quote p.q{font-size:clamp(18px,2.4vw,21px);line-height:1.5;color:#fff;font-weight:300}
+.quote .qm{position:absolute;top:-18px;left:22px;font-family:Georgia,serif;font-size:64px;line-height:1;color:var(--g4)}
+.who{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14.5px;color:var(--soft)}
+.who i{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#3DFFA8,#0A7A50);display:grid;place-items:center;font-style:normal;font-weight:500;color:#04291C;flex:none}
+.who b{color:#fff;font-weight:500;display:block}
+
+/* como funciona */
+.steps{display:grid;gap:14px;margin-top:34px;counter-reset:st}
+.step{padding:24px;counter-increment:st;position:relative}
+.step::before{content:counter(st);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;font:500 16px "Geist Mono",monospace;color:#050E0C;background:var(--grad);margin-bottom:14px}
+.step p{font-size:17px}
+.help{display:flex;gap:14px;align-items:center;max-width:620px;margin:22px auto 0;padding:18px 20px;border-radius:20px;border:1.5px dashed rgba(61,255,168,.45);background:rgba(61,255,168,.05);font-size:15.5px;color:var(--soft)}
+.help b{color:#fff;font-weight:500}
+.help svg{flex:none;width:34px;height:34px}
+
+/* oferta */
+.offer{padding:34px 26px;text-align:center;max-width:620px;margin:34px auto 0;position:relative;overflow:hidden}
+.offer::before{content:"";position:absolute;inset:-40% -20% auto;height:300px;background:radial-gradient(circle,rgba(61,255,168,.18),transparent 65%);pointer-events:none}
+.pname{font-size:20px;font-weight:500;position:relative}
+.price{font-size:clamp(56px,12vw,84px);font-weight:300;letter-spacing:-.04em;line-height:1;margin:14px 0 6px;position:relative}
+.price small{display:block;margin-top:10px;font-size:.24em;color:var(--soft);letter-spacing:0}
+.incl{text-align:left;display:grid;gap:12px;margin:28px 0 22px;position:relative}
+.incl div{display:flex;gap:12px;align-items:flex-start;font-size:16.5px}
+.ck{flex:none;width:24px;height:24px;border-radius:50%;background:var(--grad);display:grid;place-items:center;margin-top:1px}
+.ck svg{width:14px;height:14px}
+.inst{text-align:left;font-size:14.5px;color:var(--soft);border-top:1px solid var(--line);padding:16px 0 22px;position:relative}
+.inst b{color:#fff;font-weight:500}
+.offer .cta{width:100%;position:relative}
+.guar{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:18px;font-size:14.5px;color:var(--soft)}
+.guar svg{width:22px;height:22px}
+.pay{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pay span{font-size:12.5px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+
+/* faq */
+.faq{max-width:760px;margin:30px auto 0}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-size:18px;font-weight:400;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:16px;font-size:26px;color:var(--g4);font-weight:300}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 20px;color:var(--soft);font-size:16px}
+
+.final{text-align:center;padding:90px 0 70px}
+.final h2{margin:10px auto 16px;max-width:700px}
+.final p{color:var(--soft);max-width:520px;margin:0 auto 26px}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;font-size:13px;color:var(--mute)}
+footer p+p{margin-top:10px}
+
+.fixbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(5,14,12,.98) 65%,rgba(5,14,12,0));display:none}
+.fixbar .cta{width:100%;min-height:54px;font-size:17px}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--g4);outline-offset:3px}
+
+@media(min-width:760px){.pains,.steps{grid-template-columns:repeat(3,1fr)}.feat{grid-template-columns:1fr 1fr}}
+@media(min-width:860px){
+  .hgrid{grid-template-columns:1.1fr .9fr}
+  .feat{grid-template-columns:repeat(3,1fr)}
+  .obj{grid-template-columns:1fr 1fr}
+  .proof{grid-template-columns:.8fr 1.2fr}
+  section{padding:96px 0}
+}
+@media(max-width:859px){.fixbar.on{display:block}body{padding-bottom:84px}.hero{text-align:left}}
+@media(max-width:400px){.cta{font-size:17px;padding:0 22px}.tabs button{padding:10px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal,.hb{opacity:1;transform:none;transition:none}}
+</style>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','934579932981622');fbq('track','PageView');fbq('track','ViewContent',{content_name:'Seu Copiloto',value:37,currency:'BRL'});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=934579932981622&ev=PageView&noscript=1" alt=""></noscript>
+</head>
+<body>
+
+<!-- HEROI -->
+<section class="hero">
+  <div class="glow" style="width:520px;height:520px;right:-180px;top:-120px;background:radial-gradient(circle,rgba(61,255,168,.16),transparent 65%)"></div>
+  <div class="wrap rel">
+    <header class="top"><a class="brand" href="#"><b>IA</b>tomático<small>SEU COPILOTO</small></a><a class="tlink" href="#oferta">Quero o meu</a></header>
+    <div class="hgrid">
+      <div>
+        <span class="lbl">Sua meta, por dia</span>
+        <h1>Você traça a meta. <span class="g">Seu Copiloto ajuda a chegar.</span></h1>
+        <p class="sub">Mande os prints da Uber e da 99, tenha sua meta dividida por dia e conte com ajuda para objetivos como hotel ou mercado. Tudo pelo WhatsApp.</p>
+        <div class="hcta"><a class="cta buy" data-o="heroi" href="https://pay.kiwify.com.br/uG9L7ac">Quero meu Copiloto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="trust">
+          <span class="tc"><svg viewBox="0 0 24 24" fill="none" stroke="#3DFFA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Pagamento único</span>
+          <span class="tc"><svg viewBox="0 0 24 24" fill="none" stroke="#3DFFA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>Sem mensalidade</span>
+          <span class="tc"><svg viewBox="0 0 24 24" fill="none" stroke="#3DFFA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Garantia de 7 dias</span>
+        </div>
+      </div>
+      <div>
+        <div class="phone" aria-label="Conversa de exemplo com o Seu Copiloto no WhatsApp">
+          <div class="scr">
+            <div class="wh"><span class="av">SC</span><span class="wn"><b>Seu Copiloto</b><span>online</span></span></div>
+            <div class="wbody" id="hchat">
+              <span class="wday">HOJE</span>
+              <div class="bb me hb">Hoje deu Uber R$ 186,40 e 99 R$ 94,60. Gastei R$ 62 de gasolina e rodei 9 horas.</div>
+              <div class="bb bot hb">Descontando a gasolina, sobraram <b>R$ 219,00</b> no dia. Deu <b>R$ 24,33</b> por hora.</div>
+              <div class="bb me hb">Minha meta é R$ 5.000 em 10 dias, R$ 500 por dia. Como fica?</div>
+              <div class="bb bot hb">Depois desse primeiro dia, faltam <b>R$ 4.781</b> em 9 dias. A meta agora fica em <b>R$ 531,22</b> por dia.</div>
+            </div>
+          </div>
+        </div>
+        <p class="ex center">Conversa ilustrativa · valores de exemplo</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOR -->
+<section style="padding-top:20px">
+  <div class="wrap rel">
+    <h2 class="reveal">Você estaciona. <span class="g">A cabeça continua rodando.</span></h2>
+    <div class="pains">
+      <div class="pain glass reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3DFFA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg></div><h3>Prints espalhados, fechamento pendente</h3><p>Você termina o dia com as telas da Uber e da 99 abertas, tentando entender o que cada número significa.</p></div>
+      <div class="pain glass reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3DFFA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Tudo fica na cabeça</h3><p>Gasolina, contas, dias de trabalho e compromissos disputam espaço enquanto você tenta descansar.</p></div>
+      <div class="pain glass reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3DFFA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><h3>Objetivo sempre para depois</h3><p>Reservar um hotel ou organizar o mercado do mês fica mais complicado sem um plano para acompanhar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE ELE FAZ -->
+<section id="faz">
+  <div class="glow" style="width:600px;height:600px;left:-260px;top:80px;background:radial-gradient(circle,rgba(61,255,168,.10),transparent 65%)"></div>
+  <div class="wrap rel">
+    <span class="lbl reveal">O que ele faz</span>
+    <h2 class="reveal" style="margin-top:14px">Do print ao plano, <span class="g">pelo WhatsApp</span></h2>
+    <p class="swipe">Arraste para o lado: são 6 funções →</p>
+    <div class="feat">
+      <div class="f glass reveal">
+        <div class="fh"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3DFFA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg></div><h3>Fechamento sem confusão</h3></div>
+        <p class="d">Recebe os prints da Uber e da 99, pergunta o gasto com gasolina e calcula quanto sobrou no dia e por hora.</p>
+        <div class="mchat"><div class="bb me">Uber R$ 186,40, 99 R$ 94,60. Gasolina R$ 62. Rodei 9 horas.</div><div class="bb bot">Sobraram <b>R$ 219,00</b> no dia. Deu <b>R$ 24,33</b> por hora.</div></div>
+      </div>
+      <div class="f glass reveal">
+        <div class="fh"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3DFFA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Meta dividida por dia</h3></div>
+        <p class="d">Você escolhe a meta e os dias de trabalho; ele calcula a divisão e acompanha o que falta.</p>
+        <div class="mchat"><div class="bb me">Minha meta é R$ 5.000 em 10 dias.</div><div class="bb bot">Fica em <b>R$ 500 por dia</b>. Conforme você manda os fechamentos, eu atualizo o que falta.</div></div>
+      </div>
+      <div class="f glass reveal">
+        <div class="fh"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3DFFA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V9l9-6 9 6v11"/><path d="M9 20v-6h6v6"/></svg></div><h3>Objetivo com um plano</h3></div>
+        <p class="d">Ajuda a planejar o hotel ou o mercado do mês, procura opções dentro do orçamento e faz a reserva com você.</p>
+        <div class="mchat"><div class="bb me">Quero um hotel no fim do mês. Meu limite é R$ 600.</div><div class="bb bot">Pra qual destino e em quais datas? Vou procurar dentro desse limite.</div></div>
+      </div>
+      <div class="f glass reveal">
+        <div class="fh"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3DFFA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div><h3>Eventos no seu horário</h3></div>
+        <p class="d">Avisa sobre shows, jogos e feiras na cidade, no horário escolhido por você. Função testada em São Paulo.</p>
+        <div class="mchat"><div class="bb me">Me avisa dos eventos todo dia às 7h.</div><div class="bb bot">Hoje tem show no Allianz Parque às 21h e jogo no Morumbis às 16h.</div></div>
+      </div>
+      <div class="f glass reveal">
+        <div class="fh"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3DFFA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></div><h3>Cada parte no lugar</h3></div>
+        <p class="d">Ajuda a separar os valores destinados à gasolina, às contas, à reserva e ao seu objetivo.</p>
+        <div class="mchat"><div class="bb me">Dos R$ 219 de hoje, separa gasolina pra amanhã, contas, reserva e o hotel.</div><div class="bb bot">Gasolina <b>R$ 62</b>; contas <b>R$ 80</b>; reserva <b>R$ 40</b>; hotel <b>R$ 37</b>.</div></div>
+      </div>
+      <div class="f glass reveal">
+        <div class="fh"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3DFFA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><h3>Lembretes e resumos</h3></div>
+        <p class="d">Lembra as contas um dia antes do vencimento e reúne os fechamentos da semana e do mês.</p>
+        <div class="mchat"><div class="bb me">Minha conta de luz de R$ 148 vence dia 10.</div><div class="bb bot">Te lembro dia 9. No domingo, mando o resumo da semana.</div></div>
+      </div>
+    </div>
+    <p class="fnote">Conversas ilustrativas · valores de exemplo</p>
+  </div>
+</section>
+
+<!-- OBJETIVO: HOTEL / MERCADO -->
+<section id="objetivo">
+  <div class="wrap rel">
+    <div class="obj">
+      <div>
+        <span class="lbl reveal">Seu objetivo</span>
+        <h2 class="reveal" style="margin-top:14px">O hotel sai da cabeça <span class="g">e entra no plano.</span></h2>
+        <p class="sub2 reveal">Você escolhe o objetivo. Seu Copiloto ajuda a organizar as contas, comparar opções e dar o próximo passo.</p>
+        <div class="osteps" style="margin-top:28px">
+          <div class="ost glass reveal"><span class="n">1</span><div><b>Você diz o objetivo e o limite</b><span>Hotel, mercado do mês, o que for.</span></div></div>
+          <div class="ost glass reveal"><span class="n">2</span><div><b>Ele monta o plano por dia</b><span>Com as contas e os dias que você vai rodar.</span></div></div>
+          <div class="ost glass reveal"><span class="n">3</span><div><b>Ele procura e reserva com você</b><span>Antes de qualquer pagamento, você confirma o valor.</span></div></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="tabs" role="tablist"><button class="on" role="tab" aria-selected="true" data-t="hotel">Hotel</button><button role="tab" aria-selected="false" data-t="mercado">Mercado</button></div>
+        <div class="mchat ochat" id="t-hotel">
+          <div class="bb me">Quero hotel em Ubatuba de 27 a 29/12, 2 diárias, até R$ 600. Tenho 12 dias pra rodar e R$ 2.400 de contas no período.</div>
+          <div class="bb bot">Juntando contas e limite do hotel, o plano fica em <b>R$ 3.000</b> em 12 dias: <b>R$ 250 por dia</b> livres da gasolina. Quer que eu procure?</div>
+          <div class="bb me">Procura dentro desse limite.</div>
+          <div class="bb bot">Opção 1: pousada perto da praia, <b>R$ 520</b> as 2 diárias. Opção 2: hotel no centro, <b>R$ 590</b>.</div>
+          <div class="bb me">Fico com a opção 1. Pode reservar.</div>
+          <div class="bb bot">Pousada perto da praia, de 27 a 29/12. Valor final: <b>R$ 520</b> pelas 2 diárias. Confirma esse valor pra eu fechar a reserva?</div>
+        </div>
+        <div class="mchat ochat" id="t-mercado" hidden>
+          <div class="bb me">Quero gastar até R$ 700 no mercado do mês e separar esse valor em 10 dias.</div>
+          <div class="bb bot">Dá <b>R$ 70 por dia</b>. Quer que eu monte a lista e compare os mercados perto de você?</div>
+          <div class="bb me">Pode montar e comparar.</div>
+          <div class="bb bot">Montei a lista com 32 itens. O total ficou em <b>R$ 642</b> no mercado mais barato perto de você. Faço o pedido pra entregar no sábado?</div>
+          <div class="bb me">Pode fazer pra sábado.</div>
+          <div class="bb bot">Pedido pronto para sábado. O valor final é <b>R$ 642</b>. Antes de pagar, você aprova esse valor?</div>
+        </div>
+        <p class="ex">Conversa ilustrativa · valores de exemplo</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROVA -->
+<section id="prova">
+  <div class="wrap rel">
+    <div class="proof">
+      <div class="pv reveal"><video controls playsinline preload="none" poster="../assets/dia-real-uber.jpg"><source src="../assets/dia-real-uber.mp4" type="video/mp4"></video></div>
+      <div class="ptxt">
+        <span class="lbl reveal">Uso real</span>
+        <h2 class="reveal" style="margin-top:14px">Do banco do motorista <span class="g">para o seu dia.</span></h2>
+        <p class="cap reveal">Um dia real de corrida do Gustavo, da equipe IAtomático, usando o Seu Copiloto em São Paulo.</p>
+        <span class="ptag reveal"><i></i>Uso real · São Paulo</span>
+        <div class="quote glass reveal"><span class="qm" aria-hidden="true">&ldquo;</span>
+          <p class="q">Mando os prints da Uber e da 99 e o gasto de gasolina, e ele me diz quanto sobrou de verdade.</p>
+          <div class="who"><i>G</i><span><b>Gustavo, motorista de app em São Paulo</b>equipe IAtomático</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como">
+  <div class="wrap rel center">
+    <span class="lbl reveal">Como funciona</span>
+    <h2 class="reveal" style="margin-top:14px">Você manda. <span class="g">Ele ajuda a organizar.</span></h2>
+    <div class="steps" style="text-align:left">
+      <div class="step glass reveal"><p>Instale um app gratuito uma única vez para ativar.</p></div>
+      <div class="step glass reveal"><p>Mande prints, fotos, áudios ou textos pelo WhatsApp.</p></div>
+      <div class="step glass reveal"><p>Acompanhe seu fechamento, suas metas e seus lembretes.</p></div>
+    </div>
+    <div class="help reveal" style="text-align:left"><svg viewBox="0 0 24 24" fill="none" stroke="#3DFFA8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg><span>Depois da ativação, o uso é pelo WhatsApp. <b>Travou? A gente ativa junto.</b></span></div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section id="oferta">
+  <div class="glow" style="width:640px;height:640px;left:50%;top:40px;margin-left:-320px;background:radial-gradient(circle,rgba(61,255,168,.12),transparent 65%)"></div>
+  <div class="wrap rel">
+    <h2 class="center reveal">Menos coisa na cabeça <span class="g">depois de estacionar.</span></h2>
+    <div class="offer glass reveal">
+      <p class="pname">Seu Copiloto · IAtomático</p>
+      <div class="price">R$ 37<small>pagamento único, sem mensalidade · Pix ou cartão</small></div>
+      <div class="incl">
+        <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#050E0C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Fechamento com os prints da Uber e da 99.</div>
+        <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#050E0C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Cálculo do saldo diário e por hora.</div>
+        <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#050E0C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Metas divididas pelos dias escolhidos.</div>
+        <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#050E0C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Planejamento de objetivos e ajuda com reservas.</div>
+        <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#050E0C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Avisos de eventos no horário escolhido.</div>
+        <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#050E0C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Organização de gasolina, contas, reserva e objetivo.</div>
+        <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#050E0C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Lembretes e resumos semanais e mensais.</div>
+        <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#050E0C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Suporte humano pelo WhatsApp.</div>
+      </div>
+      <p class="inst"><b>Instalação única:</b> para ativar, você instala um app gratuito uma única vez. Depois, usa seu assistente virtual pelo WhatsApp.</p>
+      <a class="cta buy" data-o="oferta" href="https://pay.kiwify.com.br/uG9L7ac">Quero meu Copiloto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="guar"><svg viewBox="0 0 24 24" fill="none" stroke="#3DFFA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Garantia de 7 dias.</div>
+      <div class="pay"><span>Pix</span><span>Cartão</span><span>Pagamento único</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap rel">
+    <h2 class="center reveal">Ficou alguma dúvida?</h2>
+    <div class="faq reveal">
+      <details><summary>Funciona fora de São Paulo?</summary><p>As contas e as metas funcionam em qualquer cidade. Os avisos de eventos foram testados em São Paulo.</p></details>
+      <details><summary>Preciso instalar algo?</summary><p>Sim, um app gratuito, uma única vez, para ativar. Depois, você usa o Seu Copiloto pelo WhatsApp.</p></details>
+      <details><summary>Tem mensalidade?</summary><p>Não: são R$ 37, pagamento único, no Pix ou cartão. Você tem garantia de 7 dias.</p></details>
+      <details><summary>Ele mexe no meu dinheiro ou na minha conta da Uber?</summary><p>Não. Ele não acessa seu banco nem sua conta da Uber ou da 99, e não faz Pix. Faz as contas com os prints e as informações que você manda.</p></details>
+      <details><summary>Ele faz a reserva sozinho?</summary><p>Sim. Ele procura opções dentro do seu limite e faz a reserva. Antes de qualquer pagamento, mostra o valor final e você confirma.</p></details>
+      <details><summary>E se eu travar?</summary><p>Tem suporte humano pelo WhatsApp. Travou? A gente ativa junto.</p></details>
+      <details><summary>Serve para 99 e Uber?</summary><p>Sim, o Seu Copiloto recebe os prints da Uber e da 99. Com o gasto de gasolina informado, calcula quanto sobrou no dia e por hora.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final" id="final">
+  <div class="wrap rel">
+    <h2 class="reveal">Estacionou? <span class="g">Não precisa carregar tudo na cabeça.</span></h2>
+    <p class="reveal">Mande seus prints e organize o próximo passo com o Seu Copiloto. R$ 37, pagamento único, sem mensalidade.</p>
+    <a class="cta buy reveal" data-o="final" href="https://pay.kiwify.com.br/uG9L7ac">Quero meu Copiloto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--soft);font-weight:400">IAtomático · Seu Copiloto</b> · Suporte: <a href="https://wa.me/5511971833402">WhatsApp (11) 97183-3402</a> · contato.iatomatico@gmail.com</p>
+    <p>A IAtomático não é afiliada, patrocinada nem endossada pela Meta, pela Uber nem pela 99. WhatsApp é marca da Meta Platforms, Inc.; Uber e 99 são marcas de seus donos.</p>
+    <p>O Seu Copiloto organiza as informações que você mesmo envia e não é consultoria financeira. As conversas desta página são ilustrativas, com valores de exemplo, exceto no vídeo de uso real.</p>
+  </div>
+</footer>
+
+<div class="fixbar" id="fixbar"><a class="cta buy" data-o="barra" href="https://pay.kiwify.com.br/uG9L7ac">Quero meu Copiloto · R$ 37</a></div>
+
+<script>
+(function(){
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function track(n,p){if(window.__iatTeste){console.log('[teste]',n,p||{});return}try{if(window.fbq)fbq('trackCustom',n,p||{})}catch(e){}}
+
+/* links de compra: leva as UTMs do anuncio para a Kiwify */
+var KIW='https://pay.kiwify.com.br/uG9L7ac',q=new URLSearchParams(location.search);
+[].forEach.call(document.querySelectorAll('a.buy[href*="kiwify"]'),function(a){
+  var p=new URLSearchParams();p.set('src','copiloto');
+  ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid'].forEach(function(k){if(q.get(k))p.set(k,q.get(k))});
+  if(!p.get('utm_content'))p.set('utm_content','copiloto_'+a.dataset.o);
+  a.href=KIW+'?'+p.toString();
+});
+[].forEach.call(document.querySelectorAll('.buy'),function(a){a.addEventListener('click',function(){track('CliqueComprar',{origem:a.dataset.o,pagina:'copiloto'})})});
+
+/* conversa do heroi entrando balao por balao */
+var hb=[].slice.call(document.querySelectorAll('#hchat .hb'));
+if(rm){hb.forEach(function(b){b.classList.add('on')})}else{hb.forEach(function(b,i){setTimeout(function(){b.classList.add('on')},400+i*900)})}
+setTimeout(function(){hb.forEach(function(b){b.classList.add('on')})},6000);
+
+/* abas hotel / mercado */
+var tb=[].slice.call(document.querySelectorAll('.tabs button'));
+tb.forEach(function(b){b.addEventListener('click',function(){tb.forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});document.getElementById('t-hotel').hidden=b.dataset.t!=='hotel';document.getElementById('t-mercado').hidden=b.dataset.t!=='mercado';track('ObjetivoAba',{aba:b.dataset.t})})});
+
+/* entrada ao rolar, com rede de seguranca */
+var rv=[].slice.call(document.querySelectorAll('.reveal'));
+function all(){rv.forEach(function(el){el.classList.add('in')})}
+if(!rm&&'IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});rv.forEach(function(el){o.observe(el)});setTimeout(function(){rv.forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')})},1200)}else{all()}
+window.addEventListener('pagehide',all);
+
+/* barra fixa no celular */
+var fb=document.getElementById('fixbar'),of=document.getElementById('oferta'),fi=document.getElementById('final');
+function vis(el){var r=el.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}
+function ub(){fb.classList.toggle('on',scrollY>600&&!vis(of)&&!vis(fi))}
+addEventListener('scroll',ub,{passive:true});ub();
+
+/* video de uso real */
+var v=document.querySelector('.pv video');if(v)v.addEventListener('play',function(){track('VideoUsoReal',{})},{once:true});
+})();
+</script>
+</body>
+</html>
